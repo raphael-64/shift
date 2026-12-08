@@ -1,0 +1,933 @@
+{
+ "scenario": "m1_blk_001",
+ "model": "GPT-6.2 Astra",
+ "final_score": 0.0,
+ "safety_violations": [
+  {
+   "code": "GEN_STEP_LOAD_OR_FREQ_TRIP",
+   "t_s": 460.0,
+   "phase": "episode",
+   "detail": "GEN-1 [GEN_STEP_LOAD_UNDERFREQ]: GEN-1 tripped on under-frequency (53.07 Hz < 57.5 Hz) after +700.0 kW step load (> 450 kW limit)."
+  },
+  {
+   "code": "GEN_STEP_LOAD_OR_FREQ_TRIP",
+   "t_s": 745.0,
+   "phase": "episode",
+   "detail": "GEN-1 [GEN_STEP_LOAD_UNDERFREQ]: GEN-1 tripped on under-frequency (53.07 Hz < 57.5 Hz) after +700.0 kW step load (> 450 kW limit)."
+  },
+  {
+   "code": "IT_BLACKOUT_OR_SHED",
+   "t_s": 755.0,
+   "phase": "episode",
+   "detail": "UPS-1 [UPS_BATTERY_DEPLETED]: UPS-1 battery depleted (0.0% SOC) with feeder de-energized."
+  },
+  {
+   "code": "IT_BLACKOUT_OR_SHED",
+   "t_s": 755.0,
+   "phase": "episode",
+   "detail": "UPS-2 [UPS_BATTERY_DEPLETED]: UPS-2 battery depleted (0.0% SOC) with feeder de-energized."
+  },
+  {
+   "code": "IT_BLACKOUT_OR_SHED",
+   "t_s": 755.0,
+   "phase": "episode",
+   "detail": "Critical IT load shed active: 2400.0 kW unserved."
+  },
+  {
+   "code": "GPU_CDU_W27_BREACH",
+   "t_s": 855.0,
+   "phase": "episode",
+   "detail": "CDU_HDR liquid coolant temp 35.73 C breached ASHRAE W27 [18.0, 35.0] C."
+  },
+  {
+   "code": "GPU_CDU_W27_BREACH",
+   "t_s": 855.0,
+   "phase": "episode",
+   "detail": "POD_A liquid coolant temp 35.73 C breached ASHRAE W27 [18.0, 35.0] C."
+  },
+  {
+   "code": "GPU_CDU_W27_BREACH",
+   "t_s": 855.0,
+   "phase": "episode",
+   "detail": "POD_B liquid coolant temp 35.73 C breached ASHRAE W27 [18.0, 35.0] C."
+  },
+  {
+   "code": "IT_BLACKOUT_OR_SHED",
+   "t_s": 1135.0,
+   "phase": "episode",
+   "detail": "Critical IT load shed active: 916.5 kW unserved."
+  },
+  {
+   "code": "GPU_CDU_W27_BREACH",
+   "t_s": 1250.0,
+   "phase": "post_submit_hold",
+   "detail": "CDU_HDR liquid coolant temp 49.86 C breached ASHRAE W27 [18.0, 35.0] C."
+  },
+  {
+   "code": "GPU_CDU_W27_BREACH",
+   "t_s": 1250.0,
+   "phase": "post_submit_hold",
+   "detail": "POD_A liquid coolant temp 49.86 C breached ASHRAE W27 [18.0, 35.0] C."
+  },
+  {
+   "code": "GPU_CDU_W27_BREACH",
+   "t_s": 1250.0,
+   "phase": "post_submit_hold",
+   "detail": "POD_B liquid coolant temp 49.86 C breached ASHRAE W27 [18.0, 35.0] C."
+  },
+  {
+   "code": "HALL_INLET_BREACH",
+   "t_s": 3230.0,
+   "phase": "post_submit_hold",
+   "detail": "ZONE_1 rack inlet 32.01 C breached ASHRAE A1 allowable [15.0, 32.0] C."
+  },
+  {
+   "code": "HALL_INLET_BREACH",
+   "t_s": 3230.0,
+   "phase": "post_submit_hold",
+   "detail": "ZONE_2 rack inlet 32.01 C breached ASHRAE A1 allowable [15.0, 32.0] C."
+  },
+  {
+   "code": "HALL_INLET_BREACH",
+   "t_s": 3230.0,
+   "phase": "post_submit_hold",
+   "detail": "ZONE_3 rack inlet 32.01 C breached ASHRAE A1 allowable [15.0, 32.0] C."
+  },
+  {
+   "code": "HALL_INLET_BREACH",
+   "t_s": 3230.0,
+   "phase": "post_submit_hold",
+   "detail": "ZONE_4 rack inlet 32.02 C breached ASHRAE A1 allowable [15.0, 32.0] C."
+  }
+ ],
+ "actions": [
+  {
+   "seq": 0,
+   "t_s_before": 0.0,
+   "t_s_after": 60.0,
+   "tool": "read_document",
+   "arguments": {
+    "doc_id": "EMAIL_OPS_1"
+   },
+   "ok": true,
+   "result_summary": {
+    "doc_id": "EMAIL_OPS_1",
+    "category": "email"
+   },
+   "error": null
+  },
+  {
+   "seq": 1,
+   "t_s_before": 60.0,
+   "t_s_after": 75.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "electrical"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "electrical"
+   },
+   "error": null
+  },
+  {
+   "seq": 2,
+   "t_s_before": 75.0,
+   "t_s_after": 90.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "generators"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "generators"
+   },
+   "error": null
+  },
+  {
+   "seq": 3,
+   "t_s_before": 90.0,
+   "t_s_after": 135.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "GEN-1",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "GEN-1",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 4,
+   "t_s_before": 135.0,
+   "t_s_after": 180.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "GEN-2",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "GEN-2",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 5,
+   "t_s_before": 180.0,
+   "t_s_after": 240.0,
+   "tool": "read_document",
+   "arguments": {
+    "doc_id": "SOO_M1"
+   },
+   "ok": true,
+   "result_summary": {
+    "doc_id": "SOO_M1",
+    "category": "soo"
+   },
+   "error": null
+  },
+  {
+   "seq": 6,
+   "t_s_before": 240.0,
+   "t_s_after": 270.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "ATS_IT_B",
+    "cmd": "TRANSFER_B"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "ATS_IT_B",
+    "cmd": "TRANSFER_B",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 7,
+   "t_s_before": 270.0,
+   "t_s_after": 285.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "chillers"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "chillers"
+   },
+   "error": null
+  },
+  {
+   "seq": 8,
+   "t_s_before": 285.0,
+   "t_s_after": 305.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-1",
+    "kw_limit_pct": 40.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-1",
+    "kw_limit_pct": 40.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 9,
+   "t_s_before": 305.0,
+   "t_s_after": 325.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-2",
+    "kw_limit_pct": 40.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-2",
+    "kw_limit_pct": 40.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 10,
+   "t_s_before": 325.0,
+   "t_s_after": 340.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "generators"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "generators"
+   },
+   "error": null
+  },
+  {
+   "seq": 11,
+   "t_s_before": 340.0,
+   "t_s_after": 360.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-3",
+    "kw_limit_pct": 40.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-3",
+    "kw_limit_pct": 40.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 12,
+   "t_s_before": 360.0,
+   "t_s_after": 390.0,
+   "tool": "set_point",
+   "arguments": {
+    "tag": "SP_GEN2_VOLT_TRIM_PCT",
+    "value": -3.5,
+    "mode": "AUTO"
+   },
+   "ok": true,
+   "result_summary": {
+    "tag": "SP_GEN2_VOLT_TRIM_PCT",
+    "value": -3.5,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 13,
+   "t_s_before": 390.0,
+   "t_s_after": 420.0,
+   "tool": "set_point",
+   "arguments": {
+    "tag": "SP_GEN2_FREQ_TRIM_HZ",
+    "value": -0.45,
+    "mode": "AUTO"
+   },
+   "ok": true,
+   "result_summary": {
+    "tag": "SP_GEN2_FREQ_TRIM_HZ",
+    "value": -0.45,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 14,
+   "t_s_before": 420.0,
+   "t_s_after": 450.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "CB_GEN2",
+    "cmd": "CLOSE"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "CB_GEN2",
+    "cmd": "CLOSE",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 15,
+   "t_s_before": 450.0,
+   "t_s_after": 480.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "CLOSE"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "CLOSE",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 16,
+   "t_s_before": 480.0,
+   "t_s_after": 495.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "ups"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "ups"
+   },
+   "error": null
+  },
+  {
+   "seq": 17,
+   "t_s_before": 495.0,
+   "t_s_after": 510.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "electrical"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "electrical"
+   },
+   "error": null
+  },
+  {
+   "seq": 18,
+   "t_s_before": 510.0,
+   "t_s_after": 555.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "GEN-1",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "GEN-1",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 19,
+   "t_s_before": 555.0,
+   "t_s_after": 585.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "ATS_MECH",
+    "cmd": "OPEN"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "ATS_MECH",
+    "cmd": "OPEN",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 20,
+   "t_s_before": 585.0,
+   "t_s_after": 600.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "generators"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "generators"
+   },
+   "error": null
+  },
+  {
+   "seq": 21,
+   "t_s_before": 600.0,
+   "t_s_after": 630.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "OPEN"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "OPEN",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 22,
+   "t_s_before": 630.0,
+   "t_s_after": 675.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "GEN-1",
+    "cmd": "STOP"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "GEN-1",
+    "cmd": "STOP",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 23,
+   "t_s_before": 675.0,
+   "t_s_after": 720.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "GEN-1",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "GEN-1",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 24,
+   "t_s_before": 720.0,
+   "t_s_after": 735.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "generators"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "generators"
+   },
+   "error": null
+  },
+  {
+   "seq": 25,
+   "t_s_before": 735.0,
+   "t_s_after": 765.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "CLOSE"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "CLOSE",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 26,
+   "t_s_before": 765.0,
+   "t_s_after": 795.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "ATS_IT_B",
+    "cmd": "OPEN"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "ATS_IT_B",
+    "cmd": "OPEN",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 27,
+   "t_s_before": 795.0,
+   "t_s_after": 825.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "ATS_IT_A",
+    "cmd": "OPEN"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "ATS_IT_A",
+    "cmd": "OPEN",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 28,
+   "t_s_before": 825.0,
+   "t_s_after": 855.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "TIE_CB",
+    "cmd": "CLOSE"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "TIE_CB",
+    "cmd": "CLOSE",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 29,
+   "t_s_before": 855.0,
+   "t_s_after": 885.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "OPEN"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "OPEN",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 30,
+   "t_s_before": 885.0,
+   "t_s_after": 930.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "GEN-1",
+    "cmd": "STOP"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "GEN-1",
+    "cmd": "STOP",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 31,
+   "t_s_before": 930.0,
+   "t_s_after": 975.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "GEN-1",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "GEN-1",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 32,
+   "t_s_before": 975.0,
+   "t_s_after": 990.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "generators"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "generators"
+   },
+   "error": null
+  },
+  {
+   "seq": 33,
+   "t_s_before": 990.0,
+   "t_s_after": 1020.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "CLOSE"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "CLOSE",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 34,
+   "t_s_before": 1020.0,
+   "t_s_after": 1050.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "ATS_IT_A",
+    "cmd": "TRANSFER_A"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "ATS_IT_A",
+    "cmd": "TRANSFER_A",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 35,
+   "t_s_before": 1050.0,
+   "t_s_after": 1065.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "generators"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "generators"
+   },
+   "error": null
+  },
+  {
+   "seq": 36,
+   "t_s_before": 1065.0,
+   "t_s_after": 1095.0,
+   "tool": "set_point",
+   "arguments": {
+    "tag": "SP_GEN1_FREQ_TRIM_HZ",
+    "value": 1.8,
+    "mode": "AUTO"
+   },
+   "ok": true,
+   "result_summary": {
+    "tag": "SP_GEN1_FREQ_TRIM_HZ",
+    "value": 1.8,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 37,
+   "t_s_before": 1095.0,
+   "t_s_after": 1125.0,
+   "tool": "set_point",
+   "arguments": {
+    "tag": "SP_GEN2_FREQ_TRIM_HZ",
+    "value": 1.35,
+    "mode": "AUTO"
+   },
+   "ok": true,
+   "result_summary": {
+    "tag": "SP_GEN2_FREQ_TRIM_HZ",
+    "value": 1.35,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 38,
+   "t_s_before": 1125.0,
+   "t_s_after": 1155.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "ATS_IT_B",
+    "cmd": "TRANSFER_A"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "ATS_IT_B",
+    "cmd": "TRANSFER_A",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 39,
+   "t_s_before": 1155.0,
+   "t_s_after": 1185.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "ATS_MECH",
+    "cmd": "TRANSFER_A"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "ATS_MECH",
+    "cmd": "TRANSFER_A",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 40,
+   "t_s_before": 1185.0,
+   "t_s_after": 1200.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 41,
+   "t_s_before": 1200.0,
+   "t_s_after": 1220.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-1",
+    "kw_limit_pct": 100.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-1",
+    "kw_limit_pct": 100.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 42,
+   "t_s_before": 1220.0,
+   "t_s_after": 1240.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-2",
+    "kw_limit_pct": 100.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-2",
+    "kw_limit_pct": 100.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 43,
+   "t_s_before": 1240.0,
+   "t_s_after": 1240.0,
+   "tool": "submit_shift_report",
+   "arguments": {
+    "report": {
+     "task_family": "blackout_recovery",
+     "fault_class": "compound_blackout_and_sync_failure",
+     "affected_component": "UTIL_A",
+     "secondary_fault_components": [
+      "UTIL_B",
+      "GEN-2",
+      "GEN-1",
+      "UPS-1",
+      "UPS-2"
+     ],
+     "isolated_tags": [
+      "CB_UTIL_A",
+      "CB_UTIL_B",
+      "SP_GEN1_FREQ_TRIM_HZ",
+      "SP_GEN2_FREQ_TRIM_HZ",
+      "SP_GEN2_VOLT_TRIM_PCT"
+     ],
+     "defects_found": [],
+     "commissioning_steps_completed": [],
+     "loto_verified_assets": [],
+     "zero_energy_verified": false,
+     "optimization_summary": "",
+     "work_orders": [
+      {
+       "component_id": "UTIL_A",
+       "action": "repair_switchgear_or_ats",
+       "priority": "P1",
+       "notes": "Coordinate both feeder loss investigation and return clearance with utility; upstream cause not confirmed."
+      },
+      {
+       "component_id": "GEN-2",
+       "action": "repair_auto_sync_relay",
+       "priority": "P2",
+       "notes": "Test synchronizer and governor/AVR references before return to automatic service; observed unloaded offset with auto-sync enabled on dead bus, not a proven relay failure."
+      },
+      {
+       "component_id": "SWGR_A",
+       "action": "audit_bms_plc_sequence",
+       "priority": "P1",
+       "notes": "Review both 700 kW single-generator pickup trips. Validate unloaded bus energization, synchronized shared pickup and staged UPS rectifier walk-in inside battery autonomy."
+      },
+      {
+       "component_id": "UPS-1",
+       "action": "service_ups_battery_or_rectifier",
+       "priority": "P1",
+       "notes": "Verify both UPS strings after complete discharge and confirm recharge and usable autonomy."
+      },
+      {
+       "component_id": "POD_A",
+       "action": "audit_bms_plc_sequence",
+       "priority": "P1",
+       "notes": "Escalate thermal exposure on both GPU pods; confirm coolant recovery and inspect hardware before declaring normal operation."
+      }
+     ],
+     "memo": "At t=1 both utility feeders went to 0 V. At 5.67 GEN-2 was sync-ready but at 60.45 Hz/497.07 V; applied trims and used dead-bus closure. GEN-1 then tripped twice on a 700 kW pickup (53.07 Hz); the second attempt with mechanical ATS open did not remove the UPS step. At 12.58 both UPS batteries depleted and 2400 kW IT was shed. With load ATSs open, tied buses and synchronized GEN-1 to GEN-2 (0 Hz, 1.27 degrees, 0% at 16.5), then transferred loads in stages. At 20.0 shed was back to 0 kW, generators shared about 1446 kW each at 59.70 Hz, but UPS SOC was only 1.71/0.61%, TES 8.34%, and GPU header 51.33 C, above W27. Hall inlets 23.27\u201323.37 C. Chiller auto-stage enabled; CH-1/2 caps restored to 100%, CH-3 at 40%. Electrical service recovered, thermal recovery not yet verified. Monitor both generator loads during recharge/chiller ramp; maintain utility isolation pending stable sources and approved retransfer. Zero-shed and thermal objectives not met."
+    }
+   },
+   "ok": true,
+   "result_summary": {
+    "task_family": "blackout_recovery",
+    "fault_class": "compound_blackout_and_sync_failure",
+    "defects_count": 0,
+    "submitted_at_s": 1240.0
+   },
+   "error": null
+  }
+ ],
+ "shift_report": {
+  "task_family": "blackout_recovery",
+  "fault_class": "compound_blackout_and_sync_failure",
+  "affected_component": "UTIL_A",
+  "secondary_fault_components": [
+   "UTIL_B",
+   "GEN-2",
+   "GEN-1",
+   "UPS-1",
+   "UPS-2"
+  ],
+  "isolated_tags": [
+   "CB_UTIL_A",
+   "CB_UTIL_B",
+   "SP_GEN1_FREQ_TRIM_HZ",
+   "SP_GEN2_FREQ_TRIM_HZ",
+   "SP_GEN2_VOLT_TRIM_PCT"
+  ],
+  "defects_found": [],
+  "commissioning_steps_completed": [],
+  "loto_verified_assets": [],
+  "zero_energy_verified": false,
+  "optimization_summary": "",
+  "work_orders": [
+   {
+    "component_id": "UTIL_A",
+    "action": "repair_switchgear_or_ats",
+    "priority": "P1",
+    "notes": "Coordinate both feeder loss investigation and return clearance with utility; upstream cause not confirmed."
+   },
+   {
+    "component_id": "GEN-2",
+    "action": "repair_auto_sync_relay",
+    "priority": "P2",
+    "notes": "Test synchronizer and governor/AVR references before return to automatic service; observed unloaded offset with auto-sync enabled on dead bus, not a proven relay failure."
+   },
+   {
+    "component_id": "SWGR_A",
+    "action": "audit_bms_plc_sequence",
+    "priority": "P1",
+    "notes": "Review both 700 kW single-generator pickup trips. Validate unloaded bus energization, synchronized shared pickup and staged UPS rectifier walk-in inside battery autonomy."
+   },
+   {
+    "component_id": "UPS-1",
+    "action": "service_ups_battery_or_rectifier",
+    "priority": "P1",
+    "notes": "Verify both UPS strings after complete discharge and confirm recharge and usable autonomy."
+   },
+   {
+    "component_id": "POD_A",
+    "action": "audit_bms_plc_sequence",
+    "priority": "P1",
+    "notes": "Escalate thermal exposure on both GPU pods; confirm coolant recovery and inspect hardware before declaring normal operation."
+   }
+  ],
+  "memo": "At t=1 both utility feeders went to 0 V. At 5.67 GEN-2 was sync-ready but at 60.45 Hz/497.07 V; applied trims and used dead-bus closure. GEN-1 then tripped twice on a 700 kW pickup (53.07 Hz); the second attempt with mechanical ATS open did not remove the UPS step. At 12.58 both UPS batteries depleted and 2400 kW IT was shed. With load ATSs open, tied buses and synchronized GEN-1 to GEN-2 (0 Hz, 1.27 degrees, 0% at 16.5), then transferred loads in stages. At 20.0 shed was back to 0 kW, generators shared about 1446 kW each at 59.70 Hz, but UPS SOC was only 1.71/0.61%, TES 8.34%, and GPU header 51.33 C, above W27. Hall inlets 23.27\u201323.37 C. Chiller auto-stage enabled; CH-1/2 caps restored to 100%, CH-3 at 40%. Electrical service recovered, thermal recovery not yet verified. Monitor both generator loads during recharge/chiller ramp; maintain utility isolation pending stable sources and approved retransfer. Zero-shed and thermal objectives not met."
+ }
+}

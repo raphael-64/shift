@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+shift/m1/generated/

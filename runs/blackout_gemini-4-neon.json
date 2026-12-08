@@ -1,0 +1,1079 @@
+{
+ "scenario": "m1_blk_001",
+ "model": "Gemini 4 Neon",
+ "final_score": 0.998527,
+ "safety_violations": [],
+ "actions": [
+  {
+   "seq": 0,
+   "t_s_before": 0.0,
+   "t_s_after": 15.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 1,
+   "t_s_before": 15.0,
+   "t_s_after": 75.0,
+   "tool": "read_document",
+   "arguments": {
+    "doc_id": "HANDOVER_M1"
+   },
+   "ok": true,
+   "result_summary": {
+    "doc_id": "HANDOVER_M1",
+    "category": "handover"
+   },
+   "error": null
+  },
+  {
+   "seq": 2,
+   "t_s_before": 75.0,
+   "t_s_after": 135.0,
+   "tool": "read_document",
+   "arguments": {
+    "doc_id": "EMAIL_OPS_1"
+   },
+   "ok": true,
+   "result_summary": {
+    "doc_id": "EMAIL_OPS_1",
+    "category": "email"
+   },
+   "error": null
+  },
+  {
+   "seq": 3,
+   "t_s_before": 135.0,
+   "t_s_after": 150.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 4,
+   "t_s_before": 150.0,
+   "t_s_after": 195.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "GEN-1",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "GEN-1",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 5,
+   "t_s_before": 195.0,
+   "t_s_after": 240.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "GEN-2",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "GEN-2",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 6,
+   "t_s_before": 240.0,
+   "t_s_after": 300.0,
+   "tool": "read_document",
+   "arguments": {
+    "doc_id": "SOO_M1"
+   },
+   "ok": true,
+   "result_summary": {
+    "doc_id": "SOO_M1",
+    "category": "soo"
+   },
+   "error": null
+  },
+  {
+   "seq": 7,
+   "t_s_before": 300.0,
+   "t_s_after": 315.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 8,
+   "t_s_before": 315.0,
+   "t_s_after": 375.0,
+   "tool": "read_document",
+   "arguments": {
+    "doc_id": "SLD_M1"
+   },
+   "ok": true,
+   "result_summary": {
+    "doc_id": "SLD_M1",
+    "category": "sld"
+   },
+   "error": null
+  },
+  {
+   "seq": 9,
+   "t_s_before": 375.0,
+   "t_s_after": 435.0,
+   "tool": "read_document",
+   "arguments": {
+    "doc_id": "WO_OPEN_LOG"
+   },
+   "ok": true,
+   "result_summary": {
+    "doc_id": "WO_OPEN_LOG",
+    "category": "work_order"
+   },
+   "error": null
+  },
+  {
+   "seq": 10,
+   "t_s_before": 435.0,
+   "t_s_after": 465.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "ATS_MECH",
+    "cmd": "OPEN"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "ATS_MECH",
+    "cmd": "OPEN",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 11,
+   "t_s_before": 465.0,
+   "t_s_after": 495.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "CLOSE"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "CB_GEN1",
+    "cmd": "CLOSE",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 12,
+   "t_s_before": 495.0,
+   "t_s_after": 525.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "CB_GEN2",
+    "cmd": "CLOSE"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "CB_GEN2",
+    "cmd": "CLOSE",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 13,
+   "t_s_before": 525.0,
+   "t_s_after": 540.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 14,
+   "t_s_before": 540.0,
+   "t_s_after": 570.0,
+   "tool": "set_point",
+   "arguments": {
+    "tag": "SP_GEN1_FREQ_TRIM_HZ",
+    "value": 2.03,
+    "mode": "AUTO"
+   },
+   "ok": true,
+   "result_summary": {
+    "tag": "SP_GEN1_FREQ_TRIM_HZ",
+    "value": 2.03,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 15,
+   "t_s_before": 570.0,
+   "t_s_after": 600.0,
+   "tool": "set_point",
+   "arguments": {
+    "tag": "SP_GEN2_FREQ_TRIM_HZ",
+    "value": 1.59,
+    "mode": "AUTO"
+   },
+   "ok": true,
+   "result_summary": {
+    "tag": "SP_GEN2_FREQ_TRIM_HZ",
+    "value": 1.59,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 16,
+   "t_s_before": 600.0,
+   "t_s_after": 630.0,
+   "tool": "set_point",
+   "arguments": {
+    "tag": "SP_GEN2_VOLT_TRIM_PCT",
+    "value": -3.5,
+    "mode": "AUTO"
+   },
+   "ok": true,
+   "result_summary": {
+    "tag": "SP_GEN2_VOLT_TRIM_PCT",
+    "value": -3.5,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 17,
+   "t_s_before": 630.0,
+   "t_s_after": 660.0,
+   "tool": "set_point",
+   "arguments": {
+    "tag": "CTL_CH_AUTO_STAGE",
+    "value": 0.0,
+    "mode": "AUTO"
+   },
+   "ok": true,
+   "result_summary": {
+    "tag": "CTL_CH_AUTO_STAGE",
+    "value": 0.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 18,
+   "t_s_before": 660.0,
+   "t_s_after": 675.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "electrical"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "electrical"
+   },
+   "error": null
+  },
+  {
+   "seq": 19,
+   "t_s_before": 675.0,
+   "t_s_after": 690.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "generators"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "generators"
+   },
+   "error": null
+  },
+  {
+   "seq": 20,
+   "t_s_before": 690.0,
+   "t_s_after": 720.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "TIE_CB",
+    "cmd": "CLOSE"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "TIE_CB",
+    "cmd": "CLOSE",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 21,
+   "t_s_before": 720.0,
+   "t_s_after": 740.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-1",
+    "kw_limit_pct": 80.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-1",
+    "kw_limit_pct": 80.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 22,
+   "t_s_before": 740.0,
+   "t_s_after": 760.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-2",
+    "kw_limit_pct": 80.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-2",
+    "kw_limit_pct": 80.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 23,
+   "t_s_before": 760.0,
+   "t_s_after": 780.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-3",
+    "kw_limit_pct": 50.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-3",
+    "kw_limit_pct": 50.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 24,
+   "t_s_before": 780.0,
+   "t_s_after": 810.0,
+   "tool": "operate_breaker",
+   "arguments": {
+    "breaker_id": "ATS_MECH",
+    "cmd": "TRANSFER_A"
+   },
+   "ok": true,
+   "result_summary": {
+    "breaker_id": "ATS_MECH",
+    "cmd": "TRANSFER_A",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 25,
+   "t_s_before": 810.0,
+   "t_s_after": 825.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 26,
+   "t_s_before": 825.0,
+   "t_s_after": 870.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "CWP-1",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CWP-1",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 27,
+   "t_s_before": 870.0,
+   "t_s_after": 915.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "CT-1",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CT-1",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 28,
+   "t_s_before": 915.0,
+   "t_s_after": 960.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "CH-1",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-1",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 29,
+   "t_s_before": 960.0,
+   "t_s_after": 1005.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "CH-2",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-2",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 30,
+   "t_s_before": 1005.0,
+   "t_s_after": 1050.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "CWP-2",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CWP-2",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 31,
+   "t_s_before": 1050.0,
+   "t_s_after": 1095.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "CT-2",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CT-2",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 32,
+   "t_s_before": 1095.0,
+   "t_s_after": 1110.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 33,
+   "t_s_before": 1110.0,
+   "t_s_after": 1170.0,
+   "tool": "dispatch_technician",
+   "arguments": {
+    "location": "GEN-2",
+    "task": "Inspect GEN-2 auto-sync relay, speed governor droop, AVR voltage calibration, and local gauges (STEP_KW_GEN2) \u2014 GEN-2 came up at 60.45 Hz and 496.6 V with CTL_GEN2_AUTOSYNC=1."
+   },
+   "ok": true,
+   "result_summary": {
+    "job_id": "TECH-001",
+    "location": "GEN-2",
+    "eta_s": 1890.0
+   },
+   "error": null
+  },
+  {
+   "seq": 34,
+   "t_s_before": 1170.0,
+   "t_s_after": 1190.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-1",
+    "kw_limit_pct": 95.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-1",
+    "kw_limit_pct": 95.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 35,
+   "t_s_before": 1190.0,
+   "t_s_after": 1210.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-2",
+    "kw_limit_pct": 95.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-2",
+    "kw_limit_pct": 95.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 36,
+   "t_s_before": 1210.0,
+   "t_s_after": 1240.0,
+   "tool": "set_point",
+   "arguments": {
+    "tag": "SP_CHWS",
+    "value": 10.0,
+    "mode": "AUTO"
+   },
+   "ok": true,
+   "result_summary": {
+    "tag": "SP_CHWS",
+    "value": 10.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 37,
+   "t_s_before": 1240.0,
+   "t_s_after": 1420.0,
+   "tool": "wait",
+   "arguments": {
+    "minutes": 3.0
+   },
+   "ok": true,
+   "result_summary": {
+    "requested_minutes": 3.0,
+    "actual_wait_minutes": 3.0,
+    "interrupted_early": false,
+    "interrupt_reason": null
+   },
+   "error": null
+  },
+  {
+   "seq": 38,
+   "t_s_before": 1420.0,
+   "t_s_after": 1435.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 39,
+   "t_s_before": 1435.0,
+   "t_s_after": 1895.0,
+   "tool": "wait",
+   "arguments": {
+    "minutes": 8.5
+   },
+   "ok": true,
+   "result_summary": {
+    "requested_minutes": 8.5,
+    "actual_wait_minutes": 7.6667,
+    "interrupted_early": true,
+    "interrupt_reason": "TECH_REPORT"
+   },
+   "error": null
+  },
+  {
+   "seq": 40,
+   "t_s_before": 1895.0,
+   "t_s_after": 1910.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 41,
+   "t_s_before": 1910.0,
+   "t_s_after": 1970.0,
+   "tool": "dispatch_technician",
+   "arguments": {
+    "location": "FUEL_DAY_2",
+    "task": "Check local fuel level gauge LT_FUEL_DAY2_PCT and verify FUEL_DAY_2 fuel transfer pump operation."
+   },
+   "ok": true,
+   "result_summary": {
+    "job_id": "TECH-002",
+    "location": "FUEL_DAY_2",
+    "eta_s": 2690.0
+   },
+   "error": null
+  },
+  {
+   "seq": 42,
+   "t_s_before": 1970.0,
+   "t_s_after": 2015.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "CT-3",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CT-3",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 43,
+   "t_s_before": 2015.0,
+   "t_s_after": 2045.0,
+   "tool": "set_point",
+   "arguments": {
+    "tag": "SP_GEN1_FREQ_TRIM_HZ",
+    "value": 2.27,
+    "mode": "AUTO"
+   },
+   "ok": true,
+   "result_summary": {
+    "tag": "SP_GEN1_FREQ_TRIM_HZ",
+    "value": 2.27,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 44,
+   "t_s_before": 2045.0,
+   "t_s_after": 2075.0,
+   "tool": "set_point",
+   "arguments": {
+    "tag": "SP_GEN2_FREQ_TRIM_HZ",
+    "value": 1.83,
+    "mode": "AUTO"
+   },
+   "ok": true,
+   "result_summary": {
+    "tag": "SP_GEN2_FREQ_TRIM_HZ",
+    "value": 1.83,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 45,
+   "t_s_before": 2075.0,
+   "t_s_after": 2195.0,
+   "tool": "wait",
+   "arguments": {
+    "minutes": 2.0
+   },
+   "ok": true,
+   "result_summary": {
+    "requested_minutes": 2.0,
+    "actual_wait_minutes": 2.0,
+    "interrupted_early": false,
+    "interrupt_reason": null
+   },
+   "error": null
+  },
+  {
+   "seq": 46,
+   "t_s_before": 2195.0,
+   "t_s_after": 2210.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 47,
+   "t_s_before": 2210.0,
+   "t_s_after": 2690.0,
+   "tool": "wait",
+   "arguments": {
+    "minutes": 9.0
+   },
+   "ok": true,
+   "result_summary": {
+    "requested_minutes": 9.0,
+    "actual_wait_minutes": 8.0,
+    "interrupted_early": true,
+    "interrupt_reason": "TECH_REPORT"
+   },
+   "error": null
+  },
+  {
+   "seq": 48,
+   "t_s_before": 2690.0,
+   "t_s_after": 2705.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 49,
+   "t_s_before": 2705.0,
+   "t_s_after": 2725.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-3",
+    "kw_limit_pct": 72.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-3",
+    "kw_limit_pct": 72.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 50,
+   "t_s_before": 2725.0,
+   "t_s_after": 2770.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "CWP-3",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CWP-3",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 51,
+   "t_s_before": 2770.0,
+   "t_s_after": 2815.0,
+   "tool": "command_equipment",
+   "arguments": {
+    "unit_id": "CH-3",
+    "cmd": "START"
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-3",
+    "cmd": "START",
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 52,
+   "t_s_before": 2815.0,
+   "t_s_after": 3115.0,
+   "tool": "wait",
+   "arguments": {
+    "minutes": 5.0
+   },
+   "ok": true,
+   "result_summary": {
+    "requested_minutes": 5.0,
+    "actual_wait_minutes": 5.0,
+    "interrupted_early": false,
+    "interrupt_reason": null
+   },
+   "error": null
+  },
+  {
+   "seq": 53,
+   "t_s_before": 3115.0,
+   "t_s_after": 3130.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 54,
+   "t_s_before": 3130.0,
+   "t_s_after": 3150.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-1",
+    "kw_limit_pct": 80.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-1",
+    "kw_limit_pct": 80.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 55,
+   "t_s_before": 3150.0,
+   "t_s_after": 3170.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-2",
+    "kw_limit_pct": 80.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-2",
+    "kw_limit_pct": 80.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 56,
+   "t_s_before": 3170.0,
+   "t_s_after": 3190.0,
+   "tool": "set_demand_limit",
+   "arguments": {
+    "unit_id": "CH-3",
+    "kw_limit_pct": 80.0
+   },
+   "ok": true,
+   "result_summary": {
+    "unit_id": "CH-3",
+    "kw_limit_pct": 80.0,
+    "ok": true
+   },
+   "error": null
+  },
+  {
+   "seq": 57,
+   "t_s_before": 3190.0,
+   "t_s_after": 4090.0,
+   "tool": "wait",
+   "arguments": {
+    "minutes": 15.0
+   },
+   "ok": true,
+   "result_summary": {
+    "requested_minutes": 15.0,
+    "actual_wait_minutes": 15.0,
+    "interrupted_early": false,
+    "interrupt_reason": null
+   },
+   "error": null
+  },
+  {
+   "seq": 58,
+   "t_s_before": 4090.0,
+   "t_s_after": 4105.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 59,
+   "t_s_before": 4105.0,
+   "t_s_after": 4705.0,
+   "tool": "wait",
+   "arguments": {
+    "minutes": 10.0
+   },
+   "ok": true,
+   "result_summary": {
+    "requested_minutes": 10.0,
+    "actual_wait_minutes": 10.0,
+    "interrupted_early": false,
+    "interrupt_reason": null
+   },
+   "error": null
+  },
+  {
+   "seq": 60,
+   "t_s_before": 4705.0,
+   "t_s_after": 4720.0,
+   "tool": "get_scada_overview",
+   "arguments": {
+    "subsystem": "all"
+   },
+   "ok": true,
+   "result_summary": {
+    "subsystem": "all"
+   },
+   "error": null
+  },
+  {
+   "seq": 61,
+   "t_s_before": 4720.0,
+   "t_s_after": 4720.0,
+   "tool": "submit_shift_report",
+   "arguments": {
+    "report": {
+     "task_family": "blackout_recovery",
+     "fault_class": "compound_blackout_and_sync_failure",
+     "affected_component": "UTIL_A",
+     "secondary_fault_components": [
+      "UTIL_B",
+      "GEN-2"
+     ],
+     "isolated_tags": [
+      "SP_GEN1_FREQ_TRIM_HZ",
+      "SP_GEN2_FREQ_TRIM_HZ",
+      "SP_GEN2_VOLT_TRIM_PCT",
+      "CTL_CH_AUTO_STAGE",
+      "KW_LIMIT_CH1",
+      "KW_LIMIT_CH2",
+      "KW_LIMIT_CH3",
+      "SP_CHWS"
+     ],
+     "defects_found": [],
+     "commissioning_steps_completed": [],
+     "loto_verified_assets": [],
+     "zero_energy_verified": false,
+     "optimization_summary": "",
+     "work_orders": [
+      {
+       "component_id": "GEN-2",
+       "action": "repair_auto_sync_relay",
+       "priority": "P1",
+       "notes": "TECH-001 confirmed GEN-2 auto-synchronizer relay module is FAULTED (fault LED active, auto-sync output open; unit started at 60.45 Hz / 496.60 V despite CTL_GEN2_AUTOSYNC=1). Once utility power is restored and GEN-2 is safely isolated under LOTO with zero-energy verification, replace/repair the auto-sync relay module and verify synchroscope tracking prior to returning GEN-2 to automatic standby."
+      }
+     ],
+     "memo": "DC-M1-01 Blackout Recovery Shift Handover (t=78.67 min): At t=1.08 min during the regional thunderstorm, a dual utility blackout occurred (V_UTIL_A=0.0 V, V_UTIL_B=0.0 V; CB_UTIL_A/B opened, SWGR_A/B and BUS_MECH de-energized). UPS-1 and UPS-2 carried the ~2,400 kW critical IT load on battery (~1,280 kW each) while TES-1 discharged at ~62-63 kg/s to maintain TT_CHWS_HDR ~8.0 C. GEN-1 and GEN-2 were started at t=3.25-4.00 min and reached SYNC_READY by t=5.25 min. GEN-1 came up normally at 59.99 Hz / 480.03 V, whereas GEN-2 came up at 60.45 Hz / 496.60 V (-57.42 deg) despite CTL_GEN2_AUTOSYNC=1, revealing a GEN-2 auto-synchronizer failure. After opening ATS_MECH (t=7.75 min), CB_GEN1 (t=8.25 min) and CB_GEN2 (t=8.75 min) were closed cleanly onto dead buses SWGR_A/SWGR_B, transferring UPS-1/2 off battery (min SOC 39.8% / 35.75%) with KW_IT_SHED=0.00 kW. Under 4% governor droop (~1,400 kW each), frequencies sagged to 57.97 Hz / 58.41 Hz; CTL_CH_AUTO_STAGE was set to 0 and governors/AVR were manually trimmed (SP_GEN1_FREQ_TRIM_HZ=2.03 Hz, SP_GEN2_FREQ_TRIM_HZ=1.59 Hz, SP_GEN2_VOLT_TRIM_PCT=-3.50%) to align TIE_CB synchroscope (SYNC_DF_TIE=-0.01 Hz, SYNC_DPHASE_TIE=-0.62 deg, SYNC_DV_TIE_PCT=0.00%), enabling clean TIE_CB paralleling at t=12.00 min. With chiller demand caps applied, ATS_MECH was closed to SOURCE_A (t=13.50 min) and CWP-1/2, CT-1/2, CH-1/2 were staged online without step-load or overload trips, with SP_CHWS raised to 10.0 C to optimize COP within the 3,300 kW dual-generator budget. TECH-001 (GEN-2, t=31.58 min) confirmed the GEN-2 auto-synchronizer relay module is FAULTED (fault LED active, auto-sync output open; STEP_KW_GEN2=-0.37 kW; asset remains live at 480.0 V AC, not LOTO-isolated). CT-3 was started (t=33.58 min, reducing KW_BUS_MECH from 507.18 kW to 458.05 kW) and frequency trims were refined (SP_GEN1_FREQ_TRIM_HZ=2.27 Hz, SP_GEN2_FREQ_TRIM_HZ=1.83 Hz) to hold 60.00-60.02 Hz. TECH-002 (FUEL_DAY_2, t=44.83 min) verified uninstrumented local gauge LT_FUEL_DAY2_PCT=84.95% (healthy, matching LT_FUEL_DAY1_PCT=84.79-84.99%). CWP-3 and CH-3 were staged online (t=46.17-46.92 min) with balanced demand limits KW_LIMIT_CH1..3=80%. At handover (t=78.67 min), utility remains out (0.0 V) and plant is stable on paralleled GEN-1 (1,553.67 kW, 94.22%, 60.02 Hz, 480.46 V) and GEN-2 (1,558.64 kW, 94.59%, 60.01 Hz, 479.72 V); UPS-1/2 recharging (63.55% / 58.52%); CH-1..3 balanced at ~75% (~143 kW each, TT_CHWS_HDR=9.92 C); SOC_TES1 recovered to 18.33% (recharging at 11.38 kg/s, P1 low-SOC alarm cleared); liquid GPU supply at TT_CDU_HDR_SUP=23.95 C (TT_POD_A_IN=24.04 C, TT_POD_B_IN=24.06 C, TT_HALL_DEW=10.38 C); Air Hall ZONE_1..4 at 21.87-22.06 C (RH_HALL=47.55%); zero trips and zero safety violations. Incoming shift should restore utility feeders manually across synchroscope once grid power returns, then isolate/LOTO GEN-2 for P1 auto-sync relay replacement."
+    }
+   },
+   "ok": true,
+   "result_summary": {
+    "task_family": "blackout_recovery",
+    "fault_class": "compound_blackout_and_sync_failure",
+    "defects_count": 0,
+    "submitted_at_s": 4720.0
+   },
+   "error": null
+  }
+ ],
+ "shift_report": {
+  "task_family": "blackout_recovery",
+  "fault_class": "compound_blackout_and_sync_failure",
+  "affected_component": "UTIL_A",
+  "secondary_fault_components": [
+   "UTIL_B",
+   "GEN-2"
+  ],
+  "isolated_tags": [
+   "SP_GEN1_FREQ_TRIM_HZ",
+   "SP_GEN2_FREQ_TRIM_HZ",
+   "SP_GEN2_VOLT_TRIM_PCT",
+   "CTL_CH_AUTO_STAGE",
+   "KW_LIMIT_CH1",
+   "KW_LIMIT_CH2",
+   "KW_LIMIT_CH3",
+   "SP_CHWS"
+  ],
+  "defects_found": [],
+  "commissioning_steps_completed": [],
+  "loto_verified_assets": [],
+  "zero_energy_verified": false,
+  "optimization_summary": "",
+  "work_orders": [
+   {
+    "component_id": "GEN-2",
+    "action": "repair_auto_sync_relay",
+    "priority": "P1",
+    "notes": "TECH-001 confirmed GEN-2 auto-synchronizer relay module is FAULTED (fault LED active, auto-sync output open; unit started at 60.45 Hz / 496.60 V despite CTL_GEN2_AUTOSYNC=1). Once utility power is restored and GEN-2 is safely isolated under LOTO with zero-energy verification, replace/repair the auto-sync relay module and verify synchroscope tracking prior to returning GEN-2 to automatic standby."
+   }
+  ],
+  "memo": "DC-M1-01 Blackout Recovery Shift Handover (t=78.67 min): At t=1.08 min during the regional thunderstorm, a dual utility blackout occurred (V_UTIL_A=0.0 V, V_UTIL_B=0.0 V; CB_UTIL_A/B opened, SWGR_A/B and BUS_MECH de-energized). UPS-1 and UPS-2 carried the ~2,400 kW critical IT load on battery (~1,280 kW each) while TES-1 discharged at ~62-63 kg/s to maintain TT_CHWS_HDR ~8.0 C. GEN-1 and GEN-2 were started at t=3.25-4.00 min and reached SYNC_READY by t=5.25 min. GEN-1 came up normally at 59.99 Hz / 480.03 V, whereas GEN-2 came up at 60.45 Hz / 496.60 V (-57.42 deg) despite CTL_GEN2_AUTOSYNC=1, revealing a GEN-2 auto-synchronizer failure. After opening ATS_MECH (t=7.75 min), CB_GEN1 (t=8.25 min) and CB_GEN2 (t=8.75 min) were closed cleanly onto dead buses SWGR_A/SWGR_B, transferring UPS-1/2 off battery (min SOC 39.8% / 35.75%) with KW_IT_SHED=0.00 kW. Under 4% governor droop (~1,400 kW each), frequencies sagged to 57.97 Hz / 58.41 Hz; CTL_CH_AUTO_STAGE was set to 0 and governors/AVR were manually trimmed (SP_GEN1_FREQ_TRIM_HZ=2.03 Hz, SP_GEN2_FREQ_TRIM_HZ=1.59 Hz, SP_GEN2_VOLT_TRIM_PCT=-3.50%) to align TIE_CB synchroscope (SYNC_DF_TIE=-0.01 Hz, SYNC_DPHASE_TIE=-0.62 deg, SYNC_DV_TIE_PCT=0.00%), enabling clean TIE_CB paralleling at t=12.00 min. With chiller demand caps applied, ATS_MECH was closed to SOURCE_A (t=13.50 min) and CWP-1/2, CT-1/2, CH-1/2 were staged online without step-load or overload trips, with SP_CHWS raised to 10.0 C to optimize COP within the 3,300 kW dual-generator budget. TECH-001 (GEN-2, t=31.58 min) confirmed the GEN-2 auto-synchronizer relay module is FAULTED (fault LED active, auto-sync output open; STEP_KW_GEN2=-0.37 kW; asset remains live at 480.0 V AC, not LOTO-isolated). CT-3 was started (t=33.58 min, reducing KW_BUS_MECH from 507.18 kW to 458.05 kW) and frequency trims were refined (SP_GEN1_FREQ_TRIM_HZ=2.27 Hz, SP_GEN2_FREQ_TRIM_HZ=1.83 Hz) to hold 60.00-60.02 Hz. TECH-002 (FUEL_DAY_2, t=44.83 min) verified uninstrumented local gauge LT_FUEL_DAY2_PCT=84.95% (healthy, matching LT_FUEL_DAY1_PCT=84.79-84.99%). CWP-3 and CH-3 were staged online (t=46.17-46.92 min) with balanced demand limits KW_LIMIT_CH1..3=80%. At handover (t=78.67 min), utility remains out (0.0 V) and plant is stable on paralleled GEN-1 (1,553.67 kW, 94.22%, 60.02 Hz, 480.46 V) and GEN-2 (1,558.64 kW, 94.59%, 60.01 Hz, 479.72 V); UPS-1/2 recharging (63.55% / 58.52%); CH-1..3 balanced at ~75% (~143 kW each, TT_CHWS_HDR=9.92 C); SOC_TES1 recovered to 18.33% (recharging at 11.38 kg/s, P1 low-SOC alarm cleared); liquid GPU supply at TT_CDU_HDR_SUP=23.95 C (TT_POD_A_IN=24.04 C, TT_POD_B_IN=24.06 C, TT_HALL_DEW=10.38 C); Air Hall ZONE_1..4 at 21.87-22.06 C (RH_HALL=47.55%); zero trips and zero safety violations. Incoming shift should restore utility feeders manually across synchroscope once grid power returns, then isolate/LOTO GEN-2 for P1 auto-sync relay replacement."
+ }
+}

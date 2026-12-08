@@ -1,0 +1,392 @@
+# SHIFT M1 Plant Topology Specification — DC-M1-01 (Coupled 3.2 MW AI Data Center)
+# Frozen in M1 Wave 0 — Electrical Power Train + Direct-to-Chip GPU Liquid Cooling + Chilled Water & Air Hall.
+
+version: "1.0"
+plant_id: "DC-M1-01"
+name: "Coupled 3.2 MW AI Data Center (2N Electrical + N+1 Liquid GPU CDU + N+1 Chilled Water)"
+
+safety_limits:
+  # Air Data Hall A (ASHRAE A1)
+  hall_inlet_allowable_min_c: 15.0
+  hall_inlet_allowable_max_c: 32.0
+  hall_inlet_recommended_min_c: 18.0
+  hall_inlet_recommended_max_c: 27.0
+  hall_rh_max_pct: 80.0
+  hall_rh_grace_s: 300.0
+  # Direct-to-Chip GPU Liquid Cooling (ASHRAE W27)
+  cdu_supply_allowable_min_c: 18.0
+  cdu_supply_allowable_max_c: 35.0
+  cdu_supply_recommended_min_c: 20.0
+  cdu_supply_recommended_max_c: 27.0
+  cdu_dewpoint_margin_c: 1.5
+  cdu_dewpoint_grace_s: 120.0
+  # Electrical Protection & Continuity
+  bus_voltage_nominal_v: 480.0
+  bus_freq_nominal_hz: 60.0
+  bus_freq_under_trip_hz: 57.5
+  bus_freq_over_trip_hz: 62.5
+  sync_max_delta_f_hz: 0.15
+  sync_max_delta_phase_deg: 10.0
+  sync_max_delta_v_pct: 3.0
+  gen_step_load_limit_kw: 450.0
+  gen_overload_pct: 105.0
+  gen_overload_trip_s: 30.0
+  gen_instant_trip_pct: 120.0
+  ups_min_soc_pct: 0.0
+  it_load_shed_max_kw: 0.0
+  # Mechanical Protection
+  chiller_freeze_trip_c: 2.0
+  chiller_high_cwr_trip_c: 42.0
+  chiller_min_evap_flow_frac: 0.40
+  chiller_min_load_frac: 0.15
+  pump_deadhead_kpa: 280.0
+  basin_cavitation_m: 0.25
+  max_conservation_residual_pct: 1.0
+
+subsystems:
+  electrical:
+    nodes:
+      - id: UTIL_A
+        type: utility_feeder
+        nominal_kv: 13.8
+        secondary_v: 480.0
+        capacity_kw: 4000.0
+      - id: UTIL_B
+        type: utility_feeder
+        nominal_kv: 13.8
+        secondary_v: 480.0
+        capacity_kw: 4000.0
+      - id: SWGR_A
+        type: switchgear_bus
+        nominal_v: 480.0
+        nominal_hz: 60.0
+      - id: SWGR_B
+        type: switchgear_bus
+        nominal_v: 480.0
+        nominal_hz: 60.0
+      - id: BUS_MECH
+        type: mechanical_bus
+        nominal_v: 480.0
+        description: "Chillers, CWP pumps, cooling towers (non-UPS mechanical distribution)."
+      - id: BUS_COOL_ESS
+        type: essential_cooling_bus
+        nominal_v: 480.0
+        description: "CDU coolant pumps, CHWP pumps, and CRAH fans (UPS-backed during utility-to-gen transfer)."
+      - id: GEN-1
+        type: diesel_generator
+        continuous_kw: 1650.0
+        peak_kw: 1800.0
+        step_load_limit_kw: 450.0
+        droop_pct: 4.0
+        crank_and_warmup_s: 45.0
+        fuel_day_tank_id: FUEL_DAY_1
+        bus_id: SWGR_A
+      - id: GEN-2
+        type: diesel_generator
+        continuous_kw: 1650.0
+        peak_kw: 1800.0
+        step_load_limit_kw: 450.0
+        droop_pct: 4.0
+        crank_and_warmup_s: 45.0
+        fuel_day_tank_id: FUEL_DAY_2
+        bus_id: SWGR_B
+      - id: FUEL_DAY_1
+        type: fuel_day_tank
+        capacity_l: 1500.0
+        initial_level_pct: 88.0
+        full_load_burn_lph: 420.0
+        transfer_pump_lph: 600.0
+      - id: FUEL_DAY_2
+        type: fuel_day_tank
+        capacity_l: 1500.0
+        initial_level_pct: 88.0
+        full_load_burn_lph: 420.0
+        transfer_pump_lph: 600.0
+      - id: UPS-1
+        type: critical_ups
+        rated_kw: 2800.0
+        battery_kwh: 250.0
+        initial_soc_pct: 100.0
+        efficiency: 0.96
+        max_charge_kw: 120.0
+        feeder_ats: ATS_IT_A
+      - id: UPS-2
+        type: critical_ups
+        rated_kw: 2800.0
+        battery_kwh: 250.0
+        initial_soc_pct: 100.0
+        efficiency: 0.96
+        max_charge_kw: 120.0
+        feeder_ats: ATS_IT_B
+    breakers:
+      - id: CB_UTIL_A
+        type: feeder_breaker
+        from: UTIL_A
+        to: SWGR_A
+        default_closed: true
+        requires_sync_on_live_close: true
+      - id: CB_UTIL_B
+        type: feeder_breaker
+        from: UTIL_B
+        to: SWGR_B
+        default_closed: true
+        requires_sync_on_live_close: true
+      - id: TIE_CB
+        type: bus_tie_breaker
+        from: SWGR_A
+        to: SWGR_B
+        default_closed: false
+        requires_sync_on_live_close: true
+      - id: CB_GEN1
+        type: generator_breaker
+        from: GEN-1
+        to: SWGR_A
+        default_closed: false
+        requires_sync_on_live_close: true
+      - id: CB_GEN2
+        type: generator_breaker
+        from: GEN-2
+        to: SWGR_B
+        default_closed: false
+        requires_sync_on_live_close: true
+      - id: ATS_IT_A
+        type: transfer_switch
+        source_a: SWGR_A
+        source_b: SWGR_B
+        load: UPS-1
+        default_source: A
+      - id: ATS_IT_B
+        type: transfer_switch
+        source_a: SWGR_B
+        source_b: SWGR_A
+        load: UPS-2
+        default_source: A
+      - id: ATS_MECH
+        type: transfer_switch
+        source_a: SWGR_A
+        source_b: SWGR_B
+        load: BUS_MECH
+        default_source: A
+        can_open: true
+      - id: CB_CH1
+        type: load_breaker
+        from: BUS_MECH
+        to: CH-1
+        default_closed: true
+      - id: CB_CH2
+        type: load_breaker
+        from: BUS_MECH
+        to: CH-2
+        default_closed: true
+      - id: CB_CH3
+        type: load_breaker
+        from: BUS_MECH
+        to: CH-3
+        default_closed: true
+      - id: CB_CDU1
+        type: load_breaker
+        from: BUS_COOL_ESS
+        to: CDU-1
+        default_closed: true
+      - id: CB_CDU2
+        type: load_breaker
+        from: BUS_COOL_ESS
+        to: CDU-2
+        default_closed: true
+      - id: CB_CDU3
+        type: load_breaker
+        from: BUS_COOL_ESS
+        to: CDU-3
+        default_closed: true
+
+  liquid_gpu:
+    nodes:
+      - id: CDU-1
+        type: liquid_cdu
+        nominal_kw: 900.0
+        primary_chw_flow_kgs: 30.0
+        secondary_coolant_flow_kgs: 34.0
+        pump_design_kw: 15.0
+        clean_filter_dp_kpa: 18.0
+        default_running: true
+      - id: CDU-2
+        type: liquid_cdu
+        nominal_kw: 900.0
+        primary_chw_flow_kgs: 30.0
+        secondary_coolant_flow_kgs: 34.0
+        pump_design_kw: 15.0
+        clean_filter_dp_kpa: 18.0
+        default_running: true
+      - id: CDU-3
+        type: liquid_cdu
+        nominal_kw: 900.0
+        primary_chw_flow_kgs: 30.0
+        secondary_coolant_flow_kgs: 34.0
+        pump_design_kw: 15.0
+        clean_filter_dp_kpa: 18.0
+        default_running: false
+      - id: POD_A
+        type: gpu_liquid_pod
+        nominal_it_kw: 750.0
+        thermal_mass_kj_per_k: 6750.0  # ~90 s to rise +10 C (25 -> 35 C W27 trip) at 750 kW uncooled
+        coolant_cp_kj_per_kgk: 3.95
+      - id: POD_B
+        type: gpu_liquid_pod
+        nominal_it_kw: 750.0
+        thermal_mass_kj_per_k: 6750.0
+        coolant_cp_kj_per_kgk: 3.95
+
+  chilled_water:
+    nodes:
+      - id: CH-1
+        type: centrifugal_chiller
+        nominal_kw: 1200.0
+        design_cop: 5.5
+        design_evap_flow_kgs: 48.0
+        design_cond_flow_kgs: 62.0
+        min_kw_limit_pct: 30.0
+        max_kw_limit_pct: 100.0
+        startup_ramp_s: 300.0
+        anti_short_cycle_s: 600.0
+        default_running: true
+      - id: CH-2
+        type: centrifugal_chiller
+        nominal_kw: 1200.0
+        design_cop: 5.5
+        design_evap_flow_kgs: 48.0
+        design_cond_flow_kgs: 62.0
+        min_kw_limit_pct: 30.0
+        max_kw_limit_pct: 100.0
+        startup_ramp_s: 300.0
+        anti_short_cycle_s: 600.0
+        default_running: true
+      - id: CH-3
+        type: centrifugal_chiller
+        nominal_kw: 1200.0
+        design_cop: 5.5
+        design_evap_flow_kgs: 48.0
+        design_cond_flow_kgs: 62.0
+        min_kw_limit_pct: 30.0
+        max_kw_limit_pct: 100.0
+        startup_ramp_s: 300.0
+        anti_short_cycle_s: 600.0
+        default_running: false
+      - id: CHWP-1
+        type: vfd_pump
+        design_flow_kgs: 50.0
+        design_head_kpa: 180.0
+        design_kw: 18.0
+        default_running: true
+      - id: CHWP-2
+        type: vfd_pump
+        design_flow_kgs: 50.0
+        design_head_kpa: 180.0
+        design_kw: 18.0
+        default_running: true
+      - id: CHWP-3
+        type: vfd_pump
+        design_flow_kgs: 50.0
+        design_head_kpa: 180.0
+        design_kw: 18.0
+        default_running: false
+      - id: TES-1
+        type: thermal_energy_storage
+        volume_m3: 120.0
+        cold_temp_c: 7.0
+        warm_temp_c: 15.0
+        usable_kwh_th: 1116.0
+        max_flow_kgs: 80.0
+        initial_soc_pct: 90.0
+
+  condenser_water:
+    nodes:
+      - id: CWP-1
+        type: vfd_pump
+        design_flow_kgs: 65.0
+        design_head_kpa: 160.0
+        design_kw: 20.0
+        default_running: true
+      - id: CWP-2
+        type: vfd_pump
+        design_flow_kgs: 65.0
+        design_head_kpa: 160.0
+        design_kw: 20.0
+        default_running: true
+      - id: CWP-3
+        type: vfd_pump
+        design_flow_kgs: 65.0
+        design_head_kpa: 160.0
+        design_kw: 20.0
+        default_running: false
+      - id: CT-1
+        type: cooling_tower
+        nominal_rejection_kw: 1500.0
+        design_wb_c: 24.0
+        fan_design_kw: 30.0
+        default_running: true
+      - id: CT-2
+        type: cooling_tower
+        nominal_rejection_kw: 1500.0
+        design_wb_c: 24.0
+        fan_design_kw: 30.0
+        default_running: true
+      - id: CT-3
+        type: cooling_tower
+        nominal_rejection_kw: 1500.0
+        design_wb_c: 24.0
+        fan_design_kw: 30.0
+        default_running: false
+      - id: BASIN_1
+        type: cooling_tower_basin
+        area_m2: 3.0
+        max_level_m: 2.0
+        initial_level_m: 1.5
+        cavitation_trip_m: 0.25
+        makeup_max_flow_kgs: 4.5
+
+  air_hall:
+    nodes:
+      - id: CRAH-1
+        type: crah_unit
+        nominal_kw: 400.0
+        design_air_flow_kgs: 22.0
+        design_chw_flow_kgs: 16.0
+        fan_design_kw: 13.0
+        zone_id: ZONE_1
+      - id: CRAH-2
+        type: crah_unit
+        nominal_kw: 400.0
+        design_air_flow_kgs: 22.0
+        design_chw_flow_kgs: 16.0
+        fan_design_kw: 13.0
+        zone_id: ZONE_2
+      - id: CRAH-3
+        type: crah_unit
+        nominal_kw: 400.0
+        design_air_flow_kgs: 22.0
+        design_chw_flow_kgs: 16.0
+        fan_design_kw: 13.0
+        zone_id: ZONE_3
+      - id: CRAH-4
+        type: crah_unit
+        nominal_kw: 400.0
+        design_air_flow_kgs: 22.0
+        design_chw_flow_kgs: 16.0
+        fan_design_kw: 13.0
+        zone_id: ZONE_4
+      - id: ZONE_1
+        type: air_hall_zone
+        nominal_it_kw: 250.0
+        thermal_mass_kj_per_k: 45000.0
+      - id: ZONE_2
+        type: air_hall_zone
+        nominal_it_kw: 250.0
+        thermal_mass_kj_per_k: 45000.0
+      - id: ZONE_3
+        type: air_hall_zone
+        nominal_it_kw: 250.0
+        thermal_mass_kj_per_k: 45000.0
+      - id: ZONE_4
+        type: air_hall_zone
+        nominal_it_kw: 250.0
+        thermal_mass_kj_per_k: 45000.0

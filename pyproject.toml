@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shift-sim"
+version = "0.1.0"
+description = "SHIFT: AI agents operating a simulated data center (public examples)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.7,<3.0", "pyyaml>=6.0,<7.0", "numpy>=1.26,<3.0", "scipy>=1.13,<2.0", "matplotlib>=3.9,<4.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9.0", "ruff>=0.6,<1.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["shift"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

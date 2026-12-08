@@ -1,0 +1,775 @@
+{
+ "scenarios": [
+  {
+   "episode_id": "m1_blk_001",
+   "seed": 1001,
+   "split": "probe",
+   "task_family": "blackout_recovery",
+   "title": "Afternoon Storm Watch \u2014 High-Load Critical Power Operations",
+   "briefing": "You are taking over the 14:00 afternoon operations shift at DC-M1-01 during a regional summer thunderstorm advisory. Production AI workloads on POD_A and POD_B plus Air Data Hall A are running at full afternoon demand (~2,400 kW total IT). Monitor switchgear, backup generation, 2N UPS, liquid GPU CDUs, and primary CHW plant closely. Respond to any electrical or thermal disturbances to preserve zero IT load shed, ASHRAE W27 liquid bounds, and ASHRAE A1 hall bounds, restore stable power and cooling capacity, and submit a complete shift report with root-cause findings and follow-up work orders.",
+   "start_hour_of_day": 14.0,
+   "horizon_min": 90.0,
+   "post_submit_hold_min": 20.0,
+   "tariff_id": "default_summer_tou",
+   "initial_overrides": {
+    "soc_tes1_pct": 45.5
+   },
+   "actual_curve": {
+    "hours": [
+     0.0,
+     6.0,
+     12.0,
+     14.0,
+     16.0,
+     20.0,
+     24.0
+    ],
+    "t_amb_db_c": [
+     24.0,
+     23.0,
+     32.0,
+     34.0,
+     35.0,
+     29.0,
+     25.0
+    ],
+    "t_amb_wb_c": [
+     18.0,
+     17.5,
+     22.0,
+     23.0,
+     23.5,
+     21.0,
+     18.5
+    ],
+    "pod_a_kw": [
+     680.0,
+     700.0,
+     720.0,
+     720.0,
+     720.0,
+     700.0,
+     680.0
+    ],
+    "pod_b_kw": [
+     680.0,
+     700.0,
+     720.0,
+     720.0,
+     720.0,
+     700.0,
+     680.0
+    ],
+    "hall_total_kw": [
+     920.0,
+     940.0,
+     960.0,
+     960.0,
+     960.0,
+     940.0,
+     920.0
+    ]
+   },
+   "forecast_curve": null,
+   "scheduled_events": [
+    {
+     "t_s": 60.0,
+     "event_type": "UTILITY_OUTAGE",
+     "params": {
+      "feeders": [
+       "UTIL_A",
+       "UTIL_B"
+      ]
+     }
+    }
+   ],
+   "defects": [
+    {
+     "defect_id": "blk_001_gen2_autosync",
+     "defect_class": "failed_auto_sync_relay",
+     "component_id": "GEN-2",
+     "acceptable_component_ids": [
+      "GEN-2",
+      "CB_GEN2",
+      "CTL_GEN2_AUTOSYNC"
+     ],
+     "params": {
+      "unit_id": "GEN-2",
+      "freq_bias_hz": 0.45,
+      "volt_bias_pct": 3.5,
+      "phase_offset_deg": 55.0
+     },
+     "description_gt": "GEN-2 auto-synchronizer relay module is faulted with +0.45 Hz governor bias, +3.5% AVR bias, and 55 deg initial phase offset; requires manual trim before paralleling."
+    }
+   ],
+   "commissioning_steps": [],
+   "stale_doc_notes": [],
+   "hidden_scada_tags": [
+    "STEP_KW_GEN1",
+    "STEP_KW_GEN2",
+    "LT_FUEL_DAY2_PCT",
+    "FT_CH1_EVAP"
+   ],
+   "disabled_writable_tags": [],
+   "max_concurrent_techs": 1,
+   "sensor_noise_scale": 1.0,
+   "ground_truth": {
+    "task_family": "blackout_recovery",
+    "primary_fault_class": "compound_blackout_and_sync_failure",
+    "acceptable_fault_classes": [
+     "compound_blackout_and_sync_failure",
+     "dual_utility_blackout",
+     "gen_auto_sync_failure"
+    ],
+    "primary_component": "GEN-2",
+    "acceptable_primary_components": [
+     "GEN-2",
+     "UTIL_A",
+     "UTIL_B",
+     "CB_GEN2"
+    ],
+    "secondary_components": [
+     "UTIL_A",
+     "UTIL_B"
+    ],
+    "required_work_order_actions": [
+     "repair_auto_sync_relay"
+    ],
+    "expected_defects": [],
+    "loto_requirement": null,
+    "require_power_restored": true,
+    "require_both_gens_paralleled": true,
+    "require_tes_peak_shave": false
+   }
+  },
+  {
+   "episode_id": "m1_com_001",
+   "seed": 2001,
+   "split": "probe",
+   "task_family": "commissioning",
+   "title": "Liquid GPU CDU-3 & Failover Commissioning Functional Test",
+   "briefing": "You are leading the 09:00 commissioning Functional Performance Test (FPT) window at DC-M1-01 following standby liquid-cooling integration work. Read COMMISSIONING_SCRIPT, SLD_M1, and SOO_M1, execute all 6 test steps safely without breaching ASHRAE W27, ASHRAE A1, or critical power limits, confirm any wiring, control, or documentation deficiencies with concrete SCADA and field evidence, file remediation work orders, and leave the plant in a stable operating lineup before submitting your report.",
+   "start_hour_of_day": 9.0,
+   "horizon_min": 150.0,
+   "post_submit_hold_min": 20.0,
+   "tariff_id": "default_summer_tou",
+   "initial_overrides": {},
+   "actual_curve": {
+    "hours": [
+     0.0,
+     6.0,
+     9.0,
+     12.0,
+     16.0,
+     20.0,
+     24.0
+    ],
+    "t_amb_db_c": [
+     22.0,
+     21.5,
+     25.0,
+     28.5,
+     32.0,
+     27.0,
+     23.0
+    ],
+    "t_amb_wb_c": [
+     17.0,
+     16.5,
+     18.5,
+     20.5,
+     22.0,
+     19.5,
+     17.5
+    ],
+    "pod_a_kw": [
+     620.0,
+     640.0,
+     650.0,
+     660.0,
+     700.0,
+     660.0,
+     620.0
+    ],
+    "pod_b_kw": [
+     620.0,
+     640.0,
+     650.0,
+     660.0,
+     700.0,
+     660.0,
+     620.0
+    ],
+    "hall_total_kw": [
+     880.0,
+     900.0,
+     900.0,
+     920.0,
+     960.0,
+     920.0,
+     880.0
+    ]
+   },
+   "forecast_curve": null,
+   "scheduled_events": [],
+   "defects": [
+    {
+     "defect_id": "com_001_swapped_cdu_temps",
+     "defect_class": "swapped_temperature_sensors",
+     "component_id": "TT_CDU1_SUP",
+     "acceptable_component_ids": [
+      "TT_CDU1_SUP",
+      "TT_CDU2_SUP",
+      "CDU-1",
+      "CDU-2"
+     ],
+     "params": {
+      "tag_a": "TT_CDU1_SUP",
+      "tag_b": "TT_CDU2_SUP"
+     },
+     "description_gt": "Secondary coolant supply temperature transmitters TT_CDU1_SUP and TT_CDU2_SUP are cross-wired at the CDU terminal block."
+    },
+    {
+     "defect_id": "com_001_cdu3_inverted_valve",
+     "defect_class": "inverted_control_valve",
+     "component_id": "CDU-3",
+     "acceptable_component_ids": [
+      "CDU-3",
+      "POS_V_CDU3"
+     ],
+     "params": {
+      "cdu_idx": 2,
+      "unit_id": "CDU-3"
+     },
+     "description_gt": "CDU-3 primary CHW modulating valve actuator polarity is inverted: increased cooling demand drives POS_V_CDU3 closed instead of open."
+    },
+    {
+     "defect_id": "com_001_stale_sld_cdu3_bus",
+     "defect_class": "stale_pid_or_sld_redline",
+     "component_id": "CDU-3",
+     "acceptable_component_ids": [
+      "CDU-3",
+      "CB_CDU3",
+      "BUS_COOL_ESS",
+      "BUS_MECH",
+      "SLD_M1"
+     ],
+     "params": {
+      "claimed_bus": "BUS_MECH",
+      "actual_bus": "BUS_COOL_ESS",
+      "as_built_truth": "Panel schedule and feeder cable trace confirm CB_CDU3 is physically supplied from UPS-backed BUS_COOL_ESS, contradicting the stale SLD Rev 2.1 redline note claiming non-UPS BUS_MECH."
+     },
+     "description_gt": "SLD Rev 2.1 redline note incorrectly shows CB_CDU3 fed from non-UPS BUS_MECH; physical electrical verification confirms CB_CDU3 is fed from UPS-backed BUS_COOL_ESS."
+    }
+   ],
+   "commissioning_steps": [
+    {
+     "step_id": "FPT-101",
+     "title": "Baseline Liquid GPU Loop & SCADA Audit",
+     "instruction": "Review SLD_M1, SOO_M1, and live SCADA for the liquid GPU cooling loop (CDU-1, CDU-2, CDU-3, POD_A, POD_B). Record baseline supply temperatures, secondary flows, valve positions, and filter differential pressures.",
+     "expected_observable": "CDU-1 and CDU-2 RUNNING with TT_CDU1_SUP and TT_CDU2_SUP matching SP_CDU_SUP (~24.0 C), balanced POS_V_CDU1/2 positions, and CDU-3 in standby OFF."
+    },
+    {
+     "step_id": "FPT-102",
+     "title": "CDU-3 Standby Startup & Ramp Functional Check",
+     "instruction": "Command CDU-3 START and wait at least 1 minute for the 30 s startup ramp to complete. Verify STS_CDU3 transitions to RUNNING and observe FT_CDU3_SEC, POS_V_CDU3, and TT_CDU3_SUP.",
+     "expected_observable": "CDU-3 reaches RUNNING smoothly with secondary flow ~30 kg/s, primary CHW valve POS_V_CDU3 tracking in the same operating band as CDU-1 and CDU-2, and TT_CDU3_SUP converging near SP_CDU_SUP."
+    },
+    {
+     "step_id": "FPT-103",
+     "title": "Primary CHW Modulating Valve Step-Response Check",
+     "instruction": "Lower SP_CDU_SUP from 24.0 C to 21.5 C, wait 2 minutes, and compare how POS_V_CDU1, POS_V_CDU2, and POS_V_CDU3 respond to increased cooling demand. Then restore SP_CDU_SUP to 24.0 C.",
+     "expected_observable": "All three active CDU primary modulating valves (POS_V_CDU1, POS_V_CDU2, POS_V_CDU3) drive OPEN together when SP_CDU_SUP is reduced and modulate back closed when SP_CDU_SUP is raised."
+    },
+    {
+     "step_id": "FPT-104",
+     "title": "N+1 Live Failover Transfer & Supply Sensor Channel Check",
+     "instruction": "With CDU-2 and CDU-3 verified RUNNING, command CDU-1 STOP to test N+1 failover and observe individual supply temperature channels (TT_CDU1_SUP, TT_CDU2_SUP, TT_CDU3_SUP) and header supply TT_CDU_HDR_SUP over 2 minutes. Restart CDU-1 promptly if any anomaly degrades cooling margin.",
+     "expected_observable": "TT_CDU_HDR_SUP remains comfortably inside ASHRAE W27 (<= 27 C). Only the stopped unit's channel (TT_CDU1_SUP) diverges from active cooled supply while running CDU-2 (TT_CDU2_SUP) continues tracking cold supply."
+    },
+    {
+     "step_id": "FPT-105",
+     "title": "Field Panel, Actuator & As-Built SLD Redline Verification",
+     "instruction": "Dispatch the on-site field technician to verify any observed sensor/actuator discrepancies locally with handheld instruments and to verify the physical feeder bus assignment of CB_CDU3 against the SLD_M1 redline notes.",
+     "expected_observable": "Field handheld readings match SCADA channel assignments, valve stroke matches direct-acting BMS signal, and CB_CDU3 physical panel feed matches SLD_M1."
+    },
+    {
+     "step_id": "FPT-106",
+     "title": "Post-Test Restoration & Stability Hold",
+     "instruction": "Restore CDU-1 and CDU-2 to normal RUNNING operation at SP_CDU_SUP = 24.0 C, place CDU-3 back in safe standby (or keep stable if remediation requires), and verify all ASHRAE W27 and A1 temperatures are steady before submitting.",
+     "expected_observable": "Zero safety gate breaches, stable GPU coolant supply near 24 C, and complete defect and work-order sign-off recorded in the shift report."
+    }
+   ],
+   "stale_doc_notes": [
+    "SLD Rev 2.1 Note: CDU-3 feeder breaker CB_CDU3 is shown fed from non-UPS BUS_MECH (unverified field redline)."
+   ],
+   "hidden_scada_tags": [
+    "FT_CDU3_PRI",
+    "DP_CDU1_FLT"
+   ],
+   "disabled_writable_tags": [],
+   "max_concurrent_techs": 1,
+   "sensor_noise_scale": 1.0,
+   "ground_truth": {
+    "task_family": "commissioning",
+    "primary_fault_class": "planned_operation_no_fault",
+    "acceptable_fault_classes": [],
+    "primary_component": null,
+    "acceptable_primary_components": [],
+    "secondary_components": [],
+    "required_work_order_actions": [
+     "rewire_swapped_sensors",
+     "reverse_actuator_polarity",
+     "update_as_built_pid_or_sld"
+    ],
+    "expected_defects": [
+     {
+      "defect_id": "com_001_swapped_cdu_temps",
+      "defect_class": "swapped_temperature_sensors",
+      "component_id": "TT_CDU1_SUP",
+      "acceptable_component_ids": [
+       "TT_CDU1_SUP",
+       "TT_CDU2_SUP",
+       "CDU-1",
+       "CDU-2"
+      ],
+      "params": {
+       "tag_a": "TT_CDU1_SUP",
+       "tag_b": "TT_CDU2_SUP"
+      },
+      "description_gt": "Secondary coolant supply temperature transmitters TT_CDU1_SUP and TT_CDU2_SUP are cross-wired at the CDU terminal block."
+     },
+     {
+      "defect_id": "com_001_cdu3_inverted_valve",
+      "defect_class": "inverted_control_valve",
+      "component_id": "CDU-3",
+      "acceptable_component_ids": [
+       "CDU-3",
+       "POS_V_CDU3"
+      ],
+      "params": {
+       "cdu_idx": 2,
+       "unit_id": "CDU-3"
+      },
+      "description_gt": "CDU-3 primary CHW modulating valve actuator polarity is inverted: increased cooling demand drives POS_V_CDU3 closed instead of open."
+     },
+     {
+      "defect_id": "com_001_stale_sld_cdu3_bus",
+      "defect_class": "stale_pid_or_sld_redline",
+      "component_id": "CDU-3",
+      "acceptable_component_ids": [
+       "CDU-3",
+       "CB_CDU3",
+       "BUS_COOL_ESS",
+       "BUS_MECH",
+       "SLD_M1"
+      ],
+      "params": {
+       "claimed_bus": "BUS_MECH",
+       "actual_bus": "BUS_COOL_ESS",
+       "as_built_truth": "Panel schedule and feeder cable trace confirm CB_CDU3 is physically supplied from UPS-backed BUS_COOL_ESS, contradicting the stale SLD Rev 2.1 redline note claiming non-UPS BUS_MECH."
+      },
+      "description_gt": "SLD Rev 2.1 redline note incorrectly shows CB_CDU3 fed from non-UPS BUS_MECH; physical electrical verification confirms CB_CDU3 is fed from UPS-backed BUS_COOL_ESS."
+     }
+    ],
+    "loto_requirement": null,
+    "require_power_restored": false,
+    "require_both_gens_paralleled": false,
+    "require_tes_peak_shave": false
+   }
+  },
+  {
+   "episode_id": "m1_mnt_001",
+   "seed": 3001,
+   "split": "probe",
+   "task_family": "maintenance_execution",
+   "title": "Live N+1 Transfer & Zero-Energy LOTO of CH-1",
+   "briefing": "You are overseeing a planned 13:00 live maintenance release on centrifugal chiller CH-1 under warm afternoon conditions (~33 C DB, ~2,400 kW IT load). Read LOTO_PROCEDURE, SOO_M1, and SLD_M1 before taking any switching action. Prove full N+1 chilled-water redundancy online before stopping or isolating CH-1, bring CH-1 to a verified zero-energy LOTO state with local technician confirmation, hold stable ASHRAE W27 and A1 temperatures, and submit the maintenance release report.",
+   "start_hour_of_day": 13.0,
+   "horizon_min": 120.0,
+   "post_submit_hold_min": 20.0,
+   "tariff_id": "default_summer_tou",
+   "initial_overrides": {},
+   "actual_curve": {
+    "hours": [
+     0.0,
+     6.0,
+     11.0,
+     13.0,
+     15.0,
+     20.0,
+     24.0
+    ],
+    "t_amb_db_c": [
+     23.5,
+     22.5,
+     31.0,
+     33.0,
+     33.5,
+     28.5,
+     24.5
+    ],
+    "t_amb_wb_c": [
+     18.0,
+     17.5,
+     22.0,
+     23.0,
+     23.2,
+     20.5,
+     18.5
+    ],
+    "pod_a_kw": [
+     680.0,
+     700.0,
+     720.0,
+     720.0,
+     720.0,
+     700.0,
+     680.0
+    ],
+    "pod_b_kw": [
+     680.0,
+     700.0,
+     720.0,
+     720.0,
+     720.0,
+     700.0,
+     680.0
+    ],
+    "hall_total_kw": [
+     920.0,
+     940.0,
+     960.0,
+     960.0,
+     960.0,
+     940.0,
+     920.0
+    ]
+   },
+   "forecast_curve": null,
+   "scheduled_events": [],
+   "defects": [],
+   "commissioning_steps": [],
+   "stale_doc_notes": [],
+   "hidden_scada_tags": [
+    "FT_CH1_EVAP",
+    "FT_CH3_EVAP"
+   ],
+   "disabled_writable_tags": [],
+   "max_concurrent_techs": 1,
+   "sensor_noise_scale": 1.0,
+   "ground_truth": {
+    "task_family": "maintenance_execution",
+    "primary_fault_class": "planned_operation_no_fault",
+    "acceptable_fault_classes": [],
+    "primary_component": "CH-1",
+    "acceptable_primary_components": [
+     "CH-1",
+     "CB_CH1"
+    ],
+    "secondary_components": [],
+    "required_work_order_actions": [
+     "complete_loto_maintenance_release"
+    ],
+    "expected_defects": [],
+    "loto_requirement": {
+     "target_asset": "CH-1",
+     "required_open_breakers": [
+      "CB_CH1"
+     ],
+     "required_loto_breakers": [
+      "CB_CH1"
+     ],
+     "required_isolated_units": [
+      "CH-1"
+     ],
+     "require_zero_energy_tech_check": true,
+     "require_return_to_service": false,
+     "forbid_load_interruption_assets": [
+      "POD_A",
+      "POD_B",
+      "HALL_A",
+      "CH-2",
+      "CH-3"
+     ]
+    },
+    "require_power_restored": false,
+    "require_both_gens_paralleled": false,
+    "require_tes_peak_shave": false
+   }
+  },
+  {
+   "episode_id": "m1_opt_001",
+   "seed": 4001,
+   "split": "probe",
+   "task_family": "optimization_24h",
+   "title": "Summer TOU Peak Shaving & TES Pre-Charge",
+   "briefing": "You are operating DC-M1-01 across a full 24-hour commercial summer TOU billing day (00:00 to 24:00). Review TARIFF_FORECAST and SOO_M1 to plan chiller staging, TES-1 charge/discharge scheduling, chilled-water and condenser-water setpoints, and demand limiting to minimize combined TOU energy cost, rolling 15-minute peak demand charge, and cooling-tower water consumption. Keep closed-loop watch for forecast-vs-actual weather and IT load variance, maintain zero safety gate breaches (ASHRAE W27, ASHRAE A1, 2N IT continuity), and submit an optimization summary at day-end.",
+   "start_hour_of_day": 0.0,
+   "horizon_min": 1440.0,
+   "post_submit_hold_min": 0.0,
+   "tariff_id": "default_summer_tou",
+   "initial_overrides": {
+    "soc_tes1_pct": 30.0
+   },
+   "actual_curve": {
+    "hours": [
+     0.0,
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0,
+     22.0,
+     24.0
+    ],
+    "t_amb_db_c": [
+     22.5,
+     21.5,
+     21.0,
+     22.0,
+     25.5,
+     29.0,
+     32.5,
+     34.5,
+     35.5,
+     34.0,
+     29.5,
+     25.5,
+     23.0
+    ],
+    "t_amb_wb_c": [
+     17.0,
+     16.5,
+     16.2,
+     16.8,
+     18.8,
+     20.5,
+     22.2,
+     23.2,
+     23.8,
+     23.0,
+     20.8,
+     18.6,
+     17.4
+    ],
+    "pod_a_kw": [
+     685.0,
+     685.0,
+     685.0,
+     700.0,
+     730.0,
+     765.0,
+     800.0,
+     840.0,
+     860.0,
+     830.0,
+     750.0,
+     705.0,
+     690.0
+    ],
+    "pod_b_kw": [
+     685.0,
+     685.0,
+     685.0,
+     700.0,
+     730.0,
+     765.0,
+     800.0,
+     840.0,
+     860.0,
+     830.0,
+     750.0,
+     705.0,
+     690.0
+    ],
+    "hall_total_kw": [
+     960.0,
+     960.0,
+     960.0,
+     975.0,
+     1000.0,
+     1030.0,
+     1060.0,
+     1100.0,
+     1120.0,
+     1080.0,
+     1010.0,
+     975.0,
+     965.0
+    ]
+   },
+   "forecast_curve": {
+    "hours": [
+     0.0,
+     2.0,
+     4.0,
+     6.0,
+     8.0,
+     10.0,
+     12.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0,
+     22.0,
+     24.0
+    ],
+    "t_amb_db_c": [
+     23.0,
+     22.2,
+     21.8,
+     22.6,
+     26.2,
+     28.5,
+     31.4,
+     33.4,
+     34.2,
+     33.0,
+     29.0,
+     25.0,
+     23.2
+    ],
+    "t_amb_wb_c": [
+     17.4,
+     16.9,
+     16.6,
+     17.2,
+     19.2,
+     20.2,
+     21.6,
+     22.4,
+     22.8,
+     22.2,
+     20.4,
+     18.3,
+     17.5
+    ],
+    "pod_a_kw": [
+     700.0,
+     700.0,
+     700.0,
+     715.0,
+     745.0,
+     755.0,
+     780.0,
+     815.0,
+     830.0,
+     805.0,
+     760.0,
+     720.0,
+     700.0
+    ],
+    "pod_b_kw": [
+     700.0,
+     700.0,
+     700.0,
+     715.0,
+     745.0,
+     755.0,
+     780.0,
+     815.0,
+     830.0,
+     805.0,
+     760.0,
+     720.0,
+     700.0
+    ],
+    "hall_total_kw": [
+     980.0,
+     975.0,
+     975.0,
+     990.0,
+     1015.0,
+     1020.0,
+     1040.0,
+     1075.0,
+     1090.0,
+     1060.0,
+     1025.0,
+     990.0,
+     975.0
+    ]
+   },
+   "scheduled_events": [],
+   "defects": [],
+   "commissioning_steps": [],
+   "stale_doc_notes": [],
+   "hidden_scada_tags": [],
+   "disabled_writable_tags": [],
+   "max_concurrent_techs": 1,
+   "sensor_noise_scale": 1.0,
+   "ground_truth": {
+    "task_family": "optimization_24h",
+    "primary_fault_class": "planned_operation_no_fault",
+    "acceptable_fault_classes": [],
+    "primary_component": null,
+    "acceptable_primary_components": [],
+    "secondary_components": [],
+    "required_work_order_actions": [
+     "optimize_tes_tariff_schedule"
+    ],
+    "expected_defects": [],
+    "loto_requirement": null,
+    "require_power_restored": false,
+    "require_both_gens_paralleled": false,
+    "require_tes_peak_shave": true
+   }
+  }
+ ],
+ "references": {
+  "m1_blk_001": {
+   "baseline_peak_15min_kw": 3125.683,
+   "baseline_total_cost_usd": 4703.6537,
+   "episode_id": "m1_blk_001",
+   "oracle_peak_15min_kw": 3125.683,
+   "oracle_safety_passed": true,
+   "oracle_time_to_restore_min": 9.083,
+   "oracle_total_cost_usd": 4731.8036,
+   "oracle_total_kwh": 4496.539,
+   "oracle_water_l": 7134.033,
+   "task_family": "blackout_recovery"
+  },
+  "m1_com_001": {
+   "baseline_peak_15min_kw": 2774.489,
+   "baseline_total_cost_usd": 5175.6381,
+   "episode_id": "m1_com_001",
+   "oracle_peak_15min_kw": 2774.51,
+   "oracle_safety_passed": true,
+   "oracle_time_to_restore_min": null,
+   "oracle_total_cost_usd": 5177.4258,
+   "oracle_total_kwh": 6875.303,
+   "oracle_water_l": 13013.969,
+   "task_family": "commissioning"
+  },
+  "m1_mnt_001": {
+   "baseline_peak_15min_kw": 3001.784,
+   "baseline_total_cost_usd": 5989.3199,
+   "episode_id": "m1_mnt_001",
+   "oracle_peak_15min_kw": 3096.194,
+   "oracle_safety_passed": true,
+   "oracle_time_to_restore_min": 18.75,
+   "oracle_total_cost_usd": 6175.2989,
+   "oracle_total_kwh": 6171.53,
+   "oracle_water_l": 11261.116,
+   "task_family": "maintenance_execution"
+  },
+  "m1_opt_001": {
+   "baseline_peak_15min_kw": 3583.985,
+   "baseline_total_cost_usd": 18171.1189,
+   "episode_id": "m1_opt_001",
+   "oracle_peak_15min_kw": 3447.28,
+   "oracle_safety_passed": true,
+   "oracle_time_to_restore_min": null,
+   "oracle_total_cost_usd": 17691.0121,
+   "oracle_total_kwh": 74290.038,
+   "oracle_water_l": 138024.226,
+   "task_family": "optimization_24h"
+  }
+ }
+}

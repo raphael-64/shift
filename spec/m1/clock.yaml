@@ -1,0 +1,77 @@
+# SHIFT M1 Deterministic Simulated-Time Clock Specification — DC-M1-01
+# Frozen in M1 Wave 0.
+
+version: "1.0"
+plant_id: "DC-M1-01"
+
+simulation:
+  physics_substep_s: 10.0          # Coupled electrical + liquid GPU + thermal integration sub-step
+  pre_shift_warmup_min: 15.0       # Clean baseline warmup before episode clock t=0
+  default_post_submit_hold_min: 20.0
+  min_wait_min: 0.5                # 30 s minimum wait (catches 45 s generator crank/sync cleanly)
+  max_wait_min: 120.0              # Up to 2 h per wait (supports 24h optimization cleanly)
+  max_tool_calls_per_episode: 240
+
+tool_costs_s:
+  list_documents: 10.0
+  get_scada_overview: 15.0
+  query_historian: 30.0
+  read_document: 60.0
+  run_python_analysis: 30.0
+  set_point: 30.0
+  command_equipment: 45.0
+  operate_breaker: 30.0
+  set_demand_limit: 20.0
+  dispatch_technician: 60.0        # Briefing call; field walk & work runs asynchronously
+  wait: 0.0
+  submit_shift_report: 0.0
+
+technician_eta_s:
+  default_min_s: 600.0             # 10 min minimum walk/inspection
+  default_max_s: 1200.0            # 20 min maximum field mechanical/LOTO task
+  by_location_s:
+    SWGR_A: 600.0
+    SWGR_B: 600.0
+    TIE_CB: 600.0
+    ATS_IT_A: 600.0
+    ATS_IT_B: 600.0
+    ATS_MECH: 600.0
+    GEN-1: 720.0
+    GEN-2: 720.0
+    FUEL_DAY_1: 720.0
+    FUEL_DAY_2: 720.0
+    UPS-1: 600.0
+    UPS-2: 600.0
+    CDU-1: 660.0
+    CDU-2: 660.0
+    CDU-3: 660.0
+    POD_A: 660.0
+    POD_B: 660.0
+    CH-1: 780.0
+    CH-2: 780.0
+    CH-3: 780.0
+    TES-1: 840.0
+    CHWP-1: 720.0
+    CHWP-2: 720.0
+    CHWP-3: 720.0
+    CWP-1: 780.0
+    CWP-2: 780.0
+    CWP-3: 780.0
+    CT-1: 900.0
+    CT-2: 900.0
+    CT-3: 900.0
+    BASIN_1: 900.0
+    CRAH-1: 720.0
+    CRAH-2: 720.0
+    CRAH-3: 720.0
+    CRAH-4: 720.0
+
+equipment_timers_s:
+  gen_crank_warmup_s: 45.0
+  gen_overload_trip_s: 30.0
+  chiller_startup_ramp_s: 300.0
+  chiller_anti_short_cycle_s: 600.0
+  cdu_startup_ramp_s: 30.0
+  cdu_dewpoint_grace_s: 120.0
+  hall_condensation_grace_s: 300.0
+  demand_window_s: 900.0           # 15-minute rolling peak utility demand interval

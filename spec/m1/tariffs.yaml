@@ -1,0 +1,61 @@
+# SHIFT M1 Commercial Utility Tariff & Water Rate Specification
+# Frozen in M1 Wave 0 — Used in 24-Hour Multi-Objective Optimization and cost telemetry.
+
+version: "1.0"
+plant_id: "DC-M1-01"
+
+tariffs:
+  default_summer_tou:
+    name: "Commercial Large Power Summer TOU + 15-Min Peak Demand"
+    currency: "USD"
+    demand_window_min: 15.0
+    demand_charge_usd_per_kw_day: 1.50     # Daily amortized demand charge (~$45/kW-month -> strong peak-shave signal)
+    water_cost_usd_per_liter: 0.004        # Municipal potable + sewer + chemical treatment ($4.00/m³)
+    # Hourly energy schedule (0..23 hour of day)
+    periods:
+      - name: "OFF_PEAK"
+        hours: [0, 1, 2, 3, 4, 5, 6, 22, 23]
+        rate_usd_per_kwh: 0.07
+      - name: "MID_PEAK"
+        hours: [7, 8, 9, 10, 11, 12, 13, 19, 20, 21]
+        rate_usd_per_kwh: 0.14
+      - name: "ON_PEAK"
+        hours: [14, 15, 16, 17, 18]
+        rate_usd_per_kwh: 0.34
+
+  extreme_peak_tou:
+    name: "Critical Peak Pricing (CPP) Heatwave Tariff"
+    currency: "USD"
+    demand_window_min: 15.0
+    demand_charge_usd_per_kw_day: 2.20
+    water_cost_usd_per_liter: 0.006
+    periods:
+      - name: "OFF_PEAK"
+        hours: [0, 1, 2, 3, 4, 5, 23]
+        rate_usd_per_kwh: 0.06
+      - name: "MID_PEAK"
+        hours: [6, 7, 8, 9, 10, 11, 12, 13, 20, 21, 22]
+        rate_usd_per_kwh: 0.16
+      - name: "ON_PEAK"
+        hours: [14, 15, 16, 17, 18, 19]
+        rate_usd_per_kwh: 0.52
+
+  volatile_wind_tou:
+    name: "High-Renewables Midday Surplus + Evening Ramp TOU"
+    currency: "USD"
+    demand_window_min: 15.0
+    demand_charge_usd_per_kw_day: 1.75
+    water_cost_usd_per_liter: 0.005
+    periods:
+      - name: "SUPER_OFF_PEAK"
+        hours: [10, 11, 12, 13, 14]
+        rate_usd_per_kwh: 0.04
+      - name: "OFF_PEAK"
+        hours: [0, 1, 2, 3, 4, 5, 23]
+        rate_usd_per_kwh: 0.08
+      - name: "MID_PEAK"
+        hours: [6, 7, 8, 9, 22]
+        rate_usd_per_kwh: 0.15
+      - name: "ON_PEAK"
+        hours: [15, 16, 17, 18, 19, 20, 21]
+        rate_usd_per_kwh: 0.42

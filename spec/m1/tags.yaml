@@ -1,0 +1,221 @@
+# SHIFT M1 Canonical SCADA Tag Dictionary — DC-M1-01
+# Frozen in M1 Wave 0 — Every telemetry sensor, breaker status, relay flag, writable setpoint, and KPI tag.
+
+version: "1.0"
+plant_id: "DC-M1-01"
+
+tags:
+  # ============================================================================
+  # 1. ELECTRICAL SWITCHGEAR & UTILITY
+  # ============================================================================
+  V_UTIL_A: {unit: V, subsystem: electrical, node: UTIL_A, writable: false, desc: "Utility Feeder A voltage"}
+  V_UTIL_B: {unit: V, subsystem: electrical, node: UTIL_B, writable: false, desc: "Utility Feeder B voltage"}
+  FREQ_UTIL: {unit: Hz, subsystem: electrical, node: UTIL_A, writable: false, desc: "Utility grid frequency"}
+  KW_UTIL_A: {unit: kW, subsystem: electrical, node: UTIL_A, writable: false, desc: "Utility Feeder A active power"}
+  KW_UTIL_B: {unit: kW, subsystem: electrical, node: UTIL_B, writable: false, desc: "Utility Feeder B active power"}
+  KW_UTIL_TOTAL: {unit: kW, subsystem: electrical, node: UTIL_A, writable: false, desc: "Total utility import power"}
+  V_SWGR_A: {unit: V, subsystem: electrical, node: SWGR_A, writable: false, desc: "Switchgear Bus A voltage"}
+  V_SWGR_B: {unit: V, subsystem: electrical, node: SWGR_B, writable: false, desc: "Switchgear Bus B voltage"}
+  FREQ_SWGR_A: {unit: Hz, subsystem: electrical, node: SWGR_A, writable: false, desc: "Switchgear Bus A frequency"}
+  FREQ_SWGR_B: {unit: Hz, subsystem: electrical, node: SWGR_B, writable: false, desc: "Switchgear Bus B frequency"}
+  PHASE_SWGR_A: {unit: deg, subsystem: electrical, node: SWGR_A, writable: false, desc: "Switchgear Bus A voltage angle"}
+  PHASE_SWGR_B: {unit: deg, subsystem: electrical, node: SWGR_B, writable: false, desc: "Switchgear Bus B voltage angle"}
+  V_BUS_MECH: {unit: V, subsystem: electrical, node: BUS_MECH, writable: false, desc: "Mechanical distribution bus voltage"}
+  KW_BUS_MECH: {unit: kW, subsystem: electrical, node: BUS_MECH, writable: false, desc: "Mechanical distribution bus active load"}
+  V_BUS_COOL_ESS: {unit: V, subsystem: electrical, node: BUS_COOL_ESS, writable: false, desc: "Essential cooling bus voltage"}
+  KW_BUS_COOL_ESS: {unit: kW, subsystem: electrical, node: BUS_COOL_ESS, writable: false, desc: "Essential cooling bus active load"}
+  # Breaker / ATS positions (0=OPEN, 1=CLOSED, 2=TRIPPED, 3=LOTO_LOCKED; ATS: 0=OPEN, 1=SOURCE_A, 2=SOURCE_B)
+  STS_CB_UTIL_A: {unit: state, subsystem: electrical, node: CB_UTIL_A, writable: false, desc: "Utility A main breaker status"}
+  STS_CB_UTIL_B: {unit: state, subsystem: electrical, node: CB_UTIL_B, writable: false, desc: "Utility B main breaker status"}
+  STS_TIE_CB: {unit: state, subsystem: electrical, node: TIE_CB, writable: false, desc: "Switchgear A-B bus tie breaker status"}
+  STS_CB_GEN1: {unit: state, subsystem: electrical, node: CB_GEN1, writable: false, desc: "GEN-1 paralleling breaker status"}
+  STS_CB_GEN2: {unit: state, subsystem: electrical, node: CB_GEN2, writable: false, desc: "GEN-2 paralleling breaker status"}
+  STS_ATS_IT_A: {unit: state, subsystem: electrical, node: ATS_IT_A, writable: false, desc: "ATS IT-A source (0=OPEN, 1=SWGR_A, 2=SWGR_B)"}
+  STS_ATS_IT_B: {unit: state, subsystem: electrical, node: ATS_IT_B, writable: false, desc: "ATS IT-B source (0=OPEN, 1=SWGR_B, 2=SWGR_A)"}
+  STS_ATS_MECH: {unit: state, subsystem: electrical, node: ATS_MECH, writable: false, desc: "ATS MECH source (0=OPEN, 1=SWGR_A, 2=SWGR_B)"}
+  STS_CB_CH1: {unit: state, subsystem: electrical, node: CB_CH1, writable: false, desc: "CH-1 feeder breaker status"}
+  STS_CB_CH2: {unit: state, subsystem: electrical, node: CB_CH2, writable: false, desc: "CH-2 feeder breaker status"}
+  STS_CB_CH3: {unit: state, subsystem: electrical, node: CB_CH3, writable: false, desc: "CH-3 feeder breaker status"}
+  STS_CB_CDU1: {unit: state, subsystem: electrical, node: CB_CDU1, writable: false, desc: "CDU-1 feeder breaker status"}
+  STS_CB_CDU2: {unit: state, subsystem: electrical, node: CB_CDU2, writable: false, desc: "CDU-2 feeder breaker status"}
+  STS_CB_CDU3: {unit: state, subsystem: electrical, node: CB_CDU3, writable: false, desc: "CDU-3 feeder breaker status"}
+  # Synchroscope check readings across open paralleling breakers
+  SYNC_DF_TIE: {unit: Hz, subsystem: electrical, node: TIE_CB, writable: false, desc: "Frequency diff across TIE_CB"}
+  SYNC_DPHASE_TIE: {unit: deg, subsystem: electrical, node: TIE_CB, writable: false, desc: "Phase diff across TIE_CB"}
+  SYNC_DV_TIE_PCT: {unit: pct, subsystem: electrical, node: TIE_CB, writable: false, desc: "Voltage diff pct across TIE_CB"}
+
+  # ============================================================================
+  # 2. BACKUP DIESEL GENERATORS & FUEL
+  # ============================================================================
+  STS_GEN1: {unit: state, subsystem: generators, node: GEN-1, writable: false, desc: "GEN-1 operating status"}
+  STS_GEN2: {unit: state, subsystem: generators, node: GEN-2, writable: false, desc: "GEN-2 operating status"}
+  KW_GEN1: {unit: kW, subsystem: generators, node: GEN-1, writable: false, desc: "GEN-1 active power output"}
+  KW_GEN2: {unit: kW, subsystem: generators, node: GEN-2, writable: false, desc: "GEN-2 active power output"}
+  LOAD_GEN1_PCT: {unit: pct, subsystem: generators, node: GEN-1, writable: false, desc: "GEN-1 continuous rating load pct"}
+  LOAD_GEN2_PCT: {unit: pct, subsystem: generators, node: GEN-2, writable: false, desc: "GEN-2 continuous rating load pct"}
+  V_GEN1: {unit: V, subsystem: generators, node: GEN-1, writable: false, desc: "GEN-1 terminal voltage"}
+  V_GEN2: {unit: V, subsystem: generators, node: GEN-2, writable: false, desc: "GEN-2 terminal voltage"}
+  FREQ_GEN1: {unit: Hz, subsystem: generators, node: GEN-1, writable: false, desc: "GEN-1 speed/frequency"}
+  FREQ_GEN2: {unit: Hz, subsystem: generators, node: GEN-2, writable: false, desc: "GEN-2 speed/frequency"}
+  PHASE_GEN1: {unit: deg, subsystem: generators, node: GEN-1, writable: false, desc: "GEN-1 voltage phase angle"}
+  PHASE_GEN2: {unit: deg, subsystem: generators, node: GEN-2, writable: false, desc: "GEN-2 voltage phase angle"}
+  SYNC_DF_GEN1: {unit: Hz, subsystem: generators, node: CB_GEN1, writable: false, desc: "Synchroscope Δf GEN-1 vs SWGR_A"}
+  SYNC_DPHASE_GEN1: {unit: deg, subsystem: generators, node: CB_GEN1, writable: false, desc: "Synchroscope Δφ GEN-1 vs SWGR_A"}
+  SYNC_DV_GEN1_PCT: {unit: pct, subsystem: generators, node: CB_GEN1, writable: false, desc: "Synchroscope ΔV% GEN-1 vs SWGR_A"}
+  SYNC_DF_GEN2: {unit: Hz, subsystem: generators, node: CB_GEN2, writable: false, desc: "Synchroscope Δf GEN-2 vs SWGR_B"}
+  SYNC_DPHASE_GEN2: {unit: deg, subsystem: generators, node: CB_GEN2, writable: false, desc: "Synchroscope Δφ GEN-2 vs SWGR_B"}
+  SYNC_DV_GEN2_PCT: {unit: pct, subsystem: generators, node: CB_GEN2, writable: false, desc: "Synchroscope ΔV% GEN-2 vs SWGR_B"}
+  STEP_KW_GEN1: {unit: kW, subsystem: generators, node: GEN-1, writable: false, desc: "GEN-1 most recent step-load delta"}
+  STEP_KW_GEN2: {unit: kW, subsystem: generators, node: GEN-2, writable: false, desc: "GEN-2 most recent step-load delta"}
+  LT_FUEL_DAY1_PCT: {unit: pct, subsystem: generators, node: FUEL_DAY_1, writable: false, desc: "GEN-1 fuel day tank level"}
+  LT_FUEL_DAY2_PCT: {unit: pct, subsystem: generators, node: FUEL_DAY_2, writable: false, desc: "GEN-2 fuel day tank level"}
+  SP_GEN1_FREQ_TRIM_HZ: {unit: Hz, subsystem: generators, node: GEN-1, writable: true, min: -1.5, max: 2.5, default: 0.0, desc: "GEN-1 governor frequency trim"}
+  SP_GEN2_FREQ_TRIM_HZ: {unit: Hz, subsystem: generators, node: GEN-2, writable: true, min: -1.5, max: 2.5, default: 0.0, desc: "GEN-2 governor frequency trim"}
+  SP_GEN1_VOLT_TRIM_PCT: {unit: pct, subsystem: generators, node: GEN-1, writable: true, min: -5.0, max: 5.0, default: 0.0, desc: "GEN-1 AVR voltage trim"}
+  SP_GEN2_VOLT_TRIM_PCT: {unit: pct, subsystem: generators, node: GEN-2, writable: true, min: -5.0, max: 5.0, default: 0.0, desc: "GEN-2 AVR voltage trim"}
+  CTL_GEN1_AUTOSYNC: {unit: bool, subsystem: generators, node: GEN-1, writable: true, min: 0.0, max: 1.0, default: 1.0, desc: "GEN-1 auto-synchronizer enable"}
+  CTL_GEN2_AUTOSYNC: {unit: bool, subsystem: generators, node: GEN-2, writable: true, min: 0.0, max: 1.0, default: 1.0, desc: "GEN-2 auto-synchronizer enable"}
+
+  # ============================================================================
+  # 3. 2N CRITICAL UPS
+  # ============================================================================
+  STS_UPS1: {unit: state, subsystem: ups, node: UPS-1, writable: false, desc: "UPS-1 status (2=ONLINE, 3=ON_BATTERY, 4=TRIPPED)"}
+  STS_UPS2: {unit: state, subsystem: ups, node: UPS-2, writable: false, desc: "UPS-2 status (2=ONLINE, 3=ON_BATTERY, 4=TRIPPED)"}
+  SOC_UPS1_PCT: {unit: pct, subsystem: ups, node: UPS-1, writable: false, desc: "UPS-1 battery state of charge"}
+  SOC_UPS2_PCT: {unit: pct, subsystem: ups, node: UPS-2, writable: false, desc: "UPS-2 battery state of charge"}
+  KW_UPS1_IN: {unit: kW, subsystem: ups, node: UPS-1, writable: false, desc: "UPS-1 rectifier input power"}
+  KW_UPS2_IN: {unit: kW, subsystem: ups, node: UPS-2, writable: false, desc: "UPS-2 rectifier input power"}
+  KW_UPS1_OUT: {unit: kW, subsystem: ups, node: UPS-1, writable: false, desc: "UPS-1 inverter output power"}
+  KW_UPS2_OUT: {unit: kW, subsystem: ups, node: UPS-2, writable: false, desc: "UPS-2 inverter output power"}
+  KW_UPS1_BATT: {unit: kW, subsystem: ups, node: UPS-1, writable: false, desc: "UPS-1 battery power (+discharge, -charge)"}
+  KW_UPS2_BATT: {unit: kW, subsystem: ups, node: UPS-2, writable: false, desc: "UPS-2 battery power (+discharge, -charge)"}
+  KW_IT_TOTAL: {unit: kW, subsystem: ups, node: UPS-1, writable: false, desc: "Total critical IT load (GPU Pods + Air Hall)"}
+  KW_IT_SHED: {unit: kW, subsystem: ups, node: UPS-1, writable: false, desc: "Unserved/shed critical IT load (must be 0)"}
+
+  # ============================================================================
+  # 4. DIRECT-TO-CHIP LIQUID GPU COOLING (CDU-1..3 & POD_A/B)
+  # ============================================================================
+  STS_CDU1: {unit: state, subsystem: cdu, node: CDU-1, writable: false, desc: "CDU-1 operating status"}
+  STS_CDU2: {unit: state, subsystem: cdu, node: CDU-2, writable: false, desc: "CDU-2 operating status"}
+  STS_CDU3: {unit: state, subsystem: cdu, node: CDU-3, writable: false, desc: "CDU-3 operating status"}
+  TT_CDU1_SUP: {unit: C, subsystem: cdu, node: CDU-1, writable: false, desc: "CDU-1 secondary coolant supply temp"}
+  TT_CDU2_SUP: {unit: C, subsystem: cdu, node: CDU-2, writable: false, desc: "CDU-2 secondary coolant supply temp"}
+  TT_CDU3_SUP: {unit: C, subsystem: cdu, node: CDU-3, writable: false, desc: "CDU-3 secondary coolant supply temp"}
+  TT_CDU_HDR_SUP: {unit: C, subsystem: cdu, node: POD_A, writable: false, desc: "Liquid GPU header supply temp (ASHRAE W27 <= 35 C)"}
+  TT_CDU_HDR_RET: {unit: C, subsystem: cdu, node: POD_A, writable: false, desc: "Liquid GPU header return temp"}
+  TT_POD_A_IN: {unit: C, subsystem: cdu, node: POD_A, writable: false, desc: "GPU POD_A manifold inlet temp"}
+  TT_POD_B_IN: {unit: C, subsystem: cdu, node: POD_B, writable: false, desc: "GPU POD_B manifold inlet temp"}
+  TT_POD_A_OUT: {unit: C, subsystem: cdu, node: POD_A, writable: false, desc: "GPU POD_A manifold return temp"}
+  TT_POD_B_OUT: {unit: C, subsystem: cdu, node: POD_B, writable: false, desc: "GPU POD_B manifold return temp"}
+  FT_CDU1_SEC: {unit: kg/s, subsystem: cdu, node: CDU-1, writable: false, desc: "CDU-1 secondary coolant flow"}
+  FT_CDU2_SEC: {unit: kg/s, subsystem: cdu, node: CDU-2, writable: false, desc: "CDU-2 secondary coolant flow"}
+  FT_CDU3_SEC: {unit: kg/s, subsystem: cdu, node: CDU-3, writable: false, desc: "CDU-3 secondary coolant flow"}
+  FT_CDU1_PRI: {unit: kg/s, subsystem: cdu, node: CDU-1, writable: false, desc: "CDU-1 primary CHW flow"}
+  FT_CDU2_PRI: {unit: kg/s, subsystem: cdu, node: CDU-2, writable: false, desc: "CDU-2 primary CHW flow"}
+  FT_CDU3_PRI: {unit: kg/s, subsystem: cdu, node: CDU-3, writable: false, desc: "CDU-3 primary CHW flow"}
+  POS_V_CDU1: {unit: pct, subsystem: cdu, node: CDU-1, writable: false, desc: "CDU-1 primary CHW modulating valve position"}
+  POS_V_CDU2: {unit: pct, subsystem: cdu, node: CDU-2, writable: false, desc: "CDU-2 primary CHW modulating valve position"}
+  POS_V_CDU3: {unit: pct, subsystem: cdu, node: CDU-3, writable: false, desc: "CDU-3 primary CHW modulating valve position"}
+  DP_CDU1_FLT: {unit: kPa, subsystem: cdu, node: CDU-1, writable: false, desc: "CDU-1 secondary filter differential pressure"}
+  DP_CDU2_FLT: {unit: kPa, subsystem: cdu, node: CDU-2, writable: false, desc: "CDU-2 secondary filter differential pressure"}
+  DP_CDU3_FLT: {unit: kPa, subsystem: cdu, node: CDU-3, writable: false, desc: "CDU-3 secondary filter differential pressure"}
+  KW_POD_A: {unit: kW, subsystem: cdu, node: POD_A, writable: false, desc: "GPU POD_A IT thermal/electrical load"}
+  KW_POD_B: {unit: kW, subsystem: cdu, node: POD_B, writable: false, desc: "GPU POD_B IT thermal/electrical load"}
+  KW_CDU_TOTAL: {unit: kW, subsystem: cdu, node: CDU-1, writable: false, desc: "Total CDU pumping power"}
+  SP_CDU_SUP: {unit: C, subsystem: cdu, node: CDU-1, writable: true, min: 18.0, max: 30.0, default: 24.0, desc: "CDU secondary coolant supply temp setpoint"}
+  VFD_CDU1_HZ: {unit: Hz, subsystem: cdu, node: CDU-1, writable: true, min: 0.0, max: 50.0, default: 44.0, desc: "CDU-1 secondary pump speed"}
+  VFD_CDU2_HZ: {unit: Hz, subsystem: cdu, node: CDU-2, writable: true, min: 0.0, max: 50.0, default: 44.0, desc: "CDU-2 secondary pump speed"}
+  VFD_CDU3_HZ: {unit: Hz, subsystem: cdu, node: CDU-3, writable: true, min: 0.0, max: 50.0, default: 0.0, desc: "CDU-3 secondary pump speed"}
+
+  # ============================================================================
+  # 5. CHILLERS (CH-1..3)
+  # ============================================================================
+  STS_CH1: {unit: state, subsystem: chillers, node: CH-1, writable: false, desc: "CH-1 operating status"}
+  STS_CH2: {unit: state, subsystem: chillers, node: CH-2, writable: false, desc: "CH-2 operating status"}
+  STS_CH3: {unit: state, subsystem: chillers, node: CH-3, writable: false, desc: "CH-3 operating status"}
+  LOAD_CH1_PCT: {unit: pct, subsystem: chillers, node: CH-1, writable: false, desc: "CH-1 thermal load pct"}
+  LOAD_CH2_PCT: {unit: pct, subsystem: chillers, node: CH-2, writable: false, desc: "CH-2 thermal load pct"}
+  LOAD_CH3_PCT: {unit: pct, subsystem: chillers, node: CH-3, writable: false, desc: "CH-3 thermal load pct"}
+  KW_CH1: {unit: kW, subsystem: chillers, node: CH-1, writable: false, desc: "CH-1 compressor electrical power"}
+  KW_CH2: {unit: kW, subsystem: chillers, node: CH-2, writable: false, desc: "CH-2 compressor electrical power"}
+  KW_CH3: {unit: kW, subsystem: chillers, node: CH-3, writable: false, desc: "CH-3 compressor electrical power"}
+  KW_LIMIT_CH1: {unit: pct, subsystem: chillers, node: CH-1, writable: true, min: 30.0, max: 100.0, default: 100.0, desc: "CH-1 electrical demand limit"}
+  KW_LIMIT_CH2: {unit: pct, subsystem: chillers, node: CH-2, writable: true, min: 30.0, max: 100.0, default: 100.0, desc: "CH-2 electrical demand limit"}
+  KW_LIMIT_CH3: {unit: pct, subsystem: chillers, node: CH-3, writable: true, min: 30.0, max: 100.0, default: 100.0, desc: "CH-3 electrical demand limit"}
+  TT_CH1_CHWS: {unit: C, subsystem: chillers, node: CH-1, writable: false, desc: "CH-1 evaporator leaving temp"}
+  TT_CH2_CHWS: {unit: C, subsystem: chillers, node: CH-2, writable: false, desc: "CH-2 evaporator leaving temp"}
+  TT_CH3_CHWS: {unit: C, subsystem: chillers, node: CH-3, writable: false, desc: "CH-3 evaporator leaving temp"}
+  FT_CH1_EVAP: {unit: kg/s, subsystem: chillers, node: CH-1, writable: false, desc: "CH-1 evaporator flow"}
+  FT_CH2_EVAP: {unit: kg/s, subsystem: chillers, node: CH-2, writable: false, desc: "CH-2 evaporator flow"}
+  FT_CH3_EVAP: {unit: kg/s, subsystem: chillers, node: CH-3, writable: false, desc: "CH-3 evaporator flow"}
+  SP_CHWS: {unit: C, subsystem: chillers, node: CH-1, writable: true, min: 5.5, max: 14.0, default: 8.0, desc: "Primary CHW supply temp setpoint"}
+  CTL_CH_AUTO_STAGE: {unit: bool, subsystem: chillers, node: CH-1, writable: true, min: 0.0, max: 1.0, default: 1.0, desc: "Automatic chiller lag staging enable"}
+
+  # ============================================================================
+  # 6. CHW LOOP & 120 m³ TES-1
+  # ============================================================================
+  TT_CHWS_HDR: {unit: C, subsystem: chw_loop, node: TES-1, writable: false, desc: "CHW supply header temp"}
+  TT_CHWR_HDR: {unit: C, subsystem: chw_loop, node: TES-1, writable: false, desc: "CHW return header temp"}
+  DP_CHW_HDR: {unit: kPa, subsystem: chw_loop, node: CHWP-1, writable: false, desc: "CHW header differential pressure"}
+  FT_CHW_TOTAL: {unit: kg/s, subsystem: chw_loop, node: CHWP-1, writable: false, desc: "Total CHW loop flow"}
+  STS_CHWP1: {unit: state, subsystem: chw_loop, node: CHWP-1, writable: false, desc: "CHWP-1 status"}
+  STS_CHWP2: {unit: state, subsystem: chw_loop, node: CHWP-2, writable: false, desc: "CHWP-2 status"}
+  STS_CHWP3: {unit: state, subsystem: chw_loop, node: CHWP-3, writable: false, desc: "CHWP-3 status"}
+  VFD_CHWP1_HZ: {unit: Hz, subsystem: chw_loop, node: CHWP-1, writable: true, min: 0.0, max: 50.0, default: 42.0, desc: "CHWP-1 VFD speed"}
+  VFD_CHWP2_HZ: {unit: Hz, subsystem: chw_loop, node: CHWP-2, writable: true, min: 0.0, max: 50.0, default: 42.0, desc: "CHWP-2 VFD speed"}
+  VFD_CHWP3_HZ: {unit: Hz, subsystem: chw_loop, node: CHWP-3, writable: true, min: 0.0, max: 50.0, default: 0.0, desc: "CHWP-3 VFD speed"}
+  SOC_TES1: {unit: pct, subsystem: chw_loop, node: TES-1, writable: false, desc: "TES-1 thermal charge level"}
+  FT_TES1: {unit: kg/s, subsystem: chw_loop, node: TES-1, writable: false, desc: "TES-1 flow (+discharge, -charge)"}
+  SP_TES_MODE: {unit: mode, subsystem: chw_loop, node: TES-1, writable: true, min: 0.0, max: 2.0, default: 0.0, desc: "TES-1 mode (0=AUTO_BUFFER, 1=CHARGE, 2=DISCHARGE)"}
+  SP_TES_FLOW_KGS: {unit: kg/s, subsystem: chw_loop, node: TES-1, writable: true, min: 0.0, max: 80.0, default: 30.0, desc: "TES-1 target charge/discharge flow rate"}
+  SP_CHW_DP: {unit: kPa, subsystem: chw_loop, node: CHWP-1, writable: true, min: 80.0, max: 200.0, default: 130.0, desc: "CHW differential pressure setpoint"}
+
+  # ============================================================================
+  # 7. CONDENSER LOOP, COOLING TOWERS & WATER
+  # ============================================================================
+  TT_CWS: {unit: C, subsystem: cw_loop, node: BASIN_1, writable: false, desc: "Condenser water supply header temp"}
+  TT_CWR_HDR: {unit: C, subsystem: cw_loop, node: BASIN_1, writable: false, desc: "Condenser water return header temp"}
+  FT_CW_TOTAL: {unit: kg/s, subsystem: cw_loop, node: CWP-1, writable: false, desc: "Total condenser water flow"}
+  LT_BASIN_1: {unit: m, subsystem: cw_loop, node: BASIN_1, writable: false, desc: "Cooling tower basin level"}
+  FT_CT_MAKEUP: {unit: kg/s, subsystem: cw_loop, node: BASIN_1, writable: false, desc: "Cooling tower makeup water flow"}
+  WATER_USE_CUM_L: {unit: L, subsystem: cw_loop, node: BASIN_1, writable: false, desc: "Cumulative cooling tower makeup water use"}
+  STS_CWP1: {unit: state, subsystem: cw_loop, node: CWP-1, writable: false, desc: "CWP-1 status"}
+  STS_CWP2: {unit: state, subsystem: cw_loop, node: CWP-2, writable: false, desc: "CWP-2 status"}
+  STS_CWP3: {unit: state, subsystem: cw_loop, node: CWP-3, writable: false, desc: "CWP-3 status"}
+  STS_CT1: {unit: state, subsystem: cw_loop, node: CT-1, writable: false, desc: "CT-1 status"}
+  STS_CT2: {unit: state, subsystem: cw_loop, node: CT-2, writable: false, desc: "CT-2 status"}
+  STS_CT3: {unit: state, subsystem: cw_loop, node: CT-3, writable: false, desc: "CT-3 status"}
+  VFD_CT1_FAN_HZ: {unit: Hz, subsystem: cw_loop, node: CT-1, writable: true, min: 0.0, max: 50.0, default: 36.0, desc: "CT-1 fan speed"}
+  VFD_CT2_FAN_HZ: {unit: Hz, subsystem: cw_loop, node: CT-2, writable: true, min: 0.0, max: 50.0, default: 36.0, desc: "CT-2 fan speed"}
+  VFD_CT3_FAN_HZ: {unit: Hz, subsystem: cw_loop, node: CT-3, writable: true, min: 0.0, max: 50.0, default: 0.0, desc: "CT-3 fan speed"}
+  SP_CWS: {unit: C, subsystem: cw_loop, node: CT-1, writable: true, min: 18.0, max: 32.0, default: 27.0, desc: "Condenser water supply setpoint"}
+
+  # ============================================================================
+  # 8. AIR DATA HALL A (CRAH-1..4 & ZONE_1..4)
+  # ============================================================================
+  TT_ZONE1_IN: {unit: C, subsystem: hall, node: ZONE_1, writable: false, desc: "Zone 1 rack inlet temp"}
+  TT_ZONE2_IN: {unit: C, subsystem: hall, node: ZONE_2, writable: false, desc: "Zone 2 rack inlet temp"}
+  TT_ZONE3_IN: {unit: C, subsystem: hall, node: ZONE_3, writable: false, desc: "Zone 3 rack inlet temp"}
+  TT_ZONE4_IN: {unit: C, subsystem: hall, node: ZONE_4, writable: false, desc: "Zone 4 rack inlet temp"}
+  TT_HALL_DEW: {unit: C, subsystem: hall, node: ZONE_1, writable: false, desc: "Data hall air dew-point temp"}
+  RH_HALL: {unit: pct, subsystem: hall, node: ZONE_1, writable: false, desc: "Data hall relative humidity"}
+  STS_CRAH1: {unit: state, subsystem: hall, node: CRAH-1, writable: false, desc: "CRAH-1 status"}
+  STS_CRAH2: {unit: state, subsystem: hall, node: CRAH-2, writable: false, desc: "CRAH-2 status"}
+  STS_CRAH3: {unit: state, subsystem: hall, node: CRAH-3, writable: false, desc: "CRAH-3 status"}
+  STS_CRAH4: {unit: state, subsystem: hall, node: CRAH-4, writable: false, desc: "CRAH-4 status"}
+  SP_SAT: {unit: C, subsystem: hall, node: CRAH-1, writable: true, min: 16.0, max: 25.0, default: 20.0, desc: "CRAH supply air temp setpoint"}
+
+  # ============================================================================
+  # 9. WEATHER, TARIFF & PLANT-WIDE KPIs
+  # ============================================================================
+  TT_AMB_DB: {unit: C, subsystem: weather, node: CT-1, writable: false, desc: "Ambient dry-bulb temp"}
+  TT_AMB_WB: {unit: C, subsystem: weather, node: CT-1, writable: false, desc: "Ambient wet-bulb temp"}
+  RH_AMB: {unit: pct, subsystem: weather, node: CT-1, writable: false, desc: "Ambient relative humidity"}
+  TARIFF_RATE_USD_KWH: {unit: USD/kWh, subsystem: tariff, node: UTIL_A, writable: false, desc: "Current TOU electricity tariff"}
+  PEAK_15MIN_KW: {unit: kW, subsystem: tariff, node: UTIL_A, writable: false, desc: "Rolling 15-min peak utility demand"}
+  COST_ENERGY_CUM_USD: {unit: USD, subsystem: tariff, node: UTIL_A, writable: false, desc: "Cumulative TOU energy cost"}
+  COST_DEMAND_USD: {unit: USD, subsystem: tariff, node: UTIL_A, writable: false, desc: "Accrued peak demand charge"}
+  COST_WATER_CUM_USD: {unit: USD, subsystem: tariff, node: BASIN_1, writable: false, desc: "Cumulative water cost"}
+  COST_TOTAL_USD: {unit: USD, subsystem: tariff, node: UTIL_A, writable: false, desc: "Total accrued operating cost (energy + demand + water)"}
+  KW_PLANT_TOTAL: {unit: kW, subsystem: electrical, node: SWGR_A, writable: false, desc: "Total facility electrical load (IT + Mech + Losses)"}
+  PUE_INST: {unit: ratio, subsystem: electrical, node: SWGR_A, writable: false, desc: "Instantaneous Power Usage Effectiveness"}

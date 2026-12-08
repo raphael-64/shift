@@ -1,0 +1,294 @@
+# SHIFT M1 Retrofit Equipment Catalog — DC-M1-01 Modular Expansion SKUs
+# Paired with `spec/m1/topology.yaml` (Baseline: 3x1200 kW chillers, 3x900 kW CDUs,
+# 3x1500 kW cooling towers, 120 m3 TES, 4x400 kW CRAHs, 2x1650 kW diesel generators,
+# 2x2800 kW / 250 kWh 2N UPS, 2x4000 kW utility feeders).
+
+version: "1.0"
+plant_id: "DC-M1-01"
+currency: "USD"
+
+pad_types:
+  mech: "Indoor Chiller Mechanical Plant Pad (1.0 pad = 1 chiller bay)"
+  yard: "Outdoor Equipment Yard Pad (towers, TES tanks, generators, utility transformers)"
+  hall: "Data Hall White-Space / Gallery Pad (liquid GPU CDUs, air-hall CRAHs)"
+  elec: "Electrical Switchgear / UPS Battery Room Pad (modular UPS & battery cabinets)"
+
+baseline_plant:
+  it_gpu_kw: 1500.0
+  it_air_kw: 1000.0
+  chillers:
+    count: 3
+    nominal_kw: 1200.0
+    design_cop: 5.5
+    evap_flow_kgs: 48.0
+    cond_flow_kgs: 62.0
+  cdus:
+    count: 3
+    nominal_kw: 900.0
+    primary_flow_kgs: 30.0
+    secondary_flow_kgs: 34.0
+    pump_design_kw: 15.0
+    ua_des_kw_k: 110.0
+  cooling_towers:
+    count: 3
+    nominal_rejection_kw: 1500.0
+    design_wb_c: 24.0
+    design_flow_kgs: 62.0
+    fan_design_kw: 30.0
+    water_opex_mult: 1.0
+  tes:
+    volume_m3: 120.0
+    cold_temp_c: 7.0
+    warm_temp_c: 15.0
+    max_flow_kgs: 80.0
+    initial_soc_pct: 90.0
+  crahs:
+    count: 4
+    nominal_kw: 400.0
+    air_flow_kgs: 22.0
+    chw_flow_kgs: 16.0
+    fan_design_kw: 13.0
+  generators:
+    count: 2
+    continuous_kw: 1650.0
+    peak_kw: 1800.0
+  ups:
+    legs: 2
+    rated_kw_per_leg: 2800.0
+    battery_kwh_per_leg: 250.0
+    efficiency: 0.96
+    max_charge_kw_per_leg: 120.0
+  utility_feeders:
+    count: 2
+    capacity_kw_per_feed: 4000.0
+
+items:
+  # ----------------------------------------------------------------------------
+  # Centrifugal & Magnetic-Bearing Chillers (mech pads)
+  # ----------------------------------------------------------------------------
+  - sku: CH_1200
+    name: "1200 kW Centrifugal Chiller Skid (VFD)"
+    category: chiller
+    capex_usd: 820000.0
+    pad_type: mech
+    pad_units: 1.0
+    rated_cooling_kw: 1200.0
+    design_cop: 5.5
+    design_flow_kgs: 48.0
+    secondary_flow_kgs: 62.0
+    aux_design_kw: 38.0
+    energy_opex_mult: 1.00
+    water_opex_mult: 1.00
+    description: "Standard 1200 kW water-cooled centrifugal chiller matching existing CH-1..3 (COP 5.5 at 8/27 C), includes paired CHWP/CWP pump trim."
+
+  - sku: CH_1800
+    name: "1800 kW High-Density Centrifugal Chiller Skid (VFD)"
+    category: chiller
+    capex_usd: 1140000.0
+    pad_type: mech
+    pad_units: 1.0
+    rated_cooling_kw: 1800.0
+    design_cop: 5.6
+    design_flow_kgs: 72.0
+    secondary_flow_kgs: 93.0
+    aux_design_kw: 54.0
+    energy_opex_mult: 0.982
+    water_opex_mult: 1.00
+    description: "High-density 1800 kW centrifugal chiller in a single mechanical bay (COP 5.6); maximizes kW per mechanical pad."
+
+  - sku: CH_MAG_1500
+    name: "1500 kW Oil-Free Magnetic-Bearing Chiller (High-COP)"
+    category: chiller
+    capex_usd: 1280000.0
+    pad_type: mech
+    pad_units: 1.0
+    rated_cooling_kw: 1500.0
+    design_cop: 6.4
+    design_flow_kgs: 60.0
+    secondary_flow_kgs: 77.5
+    aux_design_kw: 44.0
+    energy_opex_mult: 0.859
+    water_opex_mult: 0.96
+    description: "Premium oil-free mag-bearing 1500 kW chiller (COP 6.4); slashes compressor energy OpEx and condenser heat rejection."
+
+  # ----------------------------------------------------------------------------
+  # Direct-to-Chip Liquid GPU Cooling Distribution Units (hall pads)
+  # ----------------------------------------------------------------------------
+  - sku: CDU_900
+    name: "900 kW Direct-to-Chip Liquid GPU CDU"
+    category: cdu
+    capex_usd: 175000.0
+    pad_type: hall
+    pad_units: 0.5
+    rated_cooling_kw: 900.0
+    design_flow_kgs: 30.0
+    secondary_flow_kgs: 34.0
+    aux_design_kw: 15.0
+    energy_opex_mult: 1.00
+    water_opex_mult: 1.00
+    description: "Standard 900 kW stainless plate-HX CDU matching existing CDU-1..3 (30 kg/s primary CHW, 34 kg/s secondary coolant)."
+
+  - sku: CDU_1400
+    name: "1400 kW High-Density Liquid GPU CDU"
+    category: cdu
+    capex_usd: 255000.0
+    pad_type: hall
+    pad_units: 0.5
+    rated_cooling_kw: 1400.0
+    design_flow_kgs: 46.67
+    secondary_flow_kgs: 52.89
+    aux_design_kw: 21.0
+    energy_opex_mult: 0.90
+    water_opex_mult: 1.00
+    description: "High-density 1400 kW brazed-plate CDU fitting the same 0.5 hall pad as CDU_900; delivers 55% more liquid cooling capacity per pad."
+
+  # ----------------------------------------------------------------------------
+  # Condenser Heat Rejection Cooling Towers (yard pads)
+  # ----------------------------------------------------------------------------
+  - sku: CT_1500
+    name: "1500 kW Induced-Draft Wet Cooling Tower Cell"
+    category: cooling_tower
+    capex_usd: 210000.0
+    pad_type: yard
+    pad_units: 1.0
+    rated_rejection_kw: 1500.0
+    design_flow_kgs: 62.0
+    aux_design_kw: 30.0
+    energy_opex_mult: 1.00
+    water_opex_mult: 1.00
+    description: "Standard 1500 kW evaporative cooling tower cell matching CT-1..3 (24 C design WB, 30 kW VFD fan)."
+
+  - sku: CT_2200
+    name: "2200 kW High-Capacity Wet Cooling Tower Cell"
+    category: cooling_tower
+    capex_usd: 285000.0
+    pad_type: yard
+    pad_units: 1.0
+    rated_rejection_kw: 2200.0
+    design_flow_kgs: 90.93
+    aux_design_kw: 41.0
+    energy_opex_mult: 0.93
+    water_opex_mult: 1.00
+    description: "High-density 2200 kW evaporative cooling tower cell on a 1.0 yard pad; maximizes heat rejection per yard footprint."
+
+  - sku: CT_HYBRID_2000
+    name: "2000 kW Hybrid Wet/Dry Water-Saving Cooling Tower"
+    category: cooling_tower
+    capex_usd: 395000.0
+    pad_type: yard
+    pad_units: 1.0
+    rated_rejection_kw: 2000.0
+    design_flow_kgs: 82.67
+    aux_design_kw: 44.0
+    energy_opex_mult: 1.10
+    water_opex_mult: 0.60
+    description: "2000 kW hybrid adiabatic wet/dry tower consuming 40% less evaporative makeup water (water_opex_mult = 0.60)."
+
+  # ----------------------------------------------------------------------------
+  # Stratified Chilled-Water Thermal Energy Storage (yard pads)
+  # ----------------------------------------------------------------------------
+  - sku: TES_120
+    name: "120 m3 Stratified Chilled-Water TES Tank (+1116 kWh_th)"
+    category: tes
+    capex_usd: 310000.0
+    pad_type: yard
+    pad_units: 1.0
+    tes_volume_m3: 120.0
+    design_flow_kgs: 80.0
+    aux_design_kw: 4.0
+    energy_opex_mult: 1.00
+    water_opex_mult: 1.00
+    description: "Modular 120 m3 stratified CHW thermal storage tank (+1116 kWh_th usable at 7/15 C, +80 kg/s discharge rate) for blackout and N-1 ride-through."
+
+  # ----------------------------------------------------------------------------
+  # Air Data Hall CRAH Units (hall pads)
+  # ----------------------------------------------------------------------------
+  - sku: CRAH_400
+    name: "400 kW Downflow Chilled-Water CRAH Unit"
+    category: crah
+    capex_usd: 90000.0
+    pad_type: hall
+    pad_units: 0.25
+    rated_cooling_kw: 400.0
+    design_flow_kgs: 16.0
+    secondary_flow_kgs: 22.0
+    aux_design_kw: 13.0
+    energy_opex_mult: 1.00
+    water_opex_mult: 1.00
+    description: "Standard 400 kW EC-fan CRAH matching existing CRAH-1..4 (22 kg/s air, 16 kg/s CHW, 13 kW fan)."
+
+  - sku: CRAH_600
+    name: "600 kW High-Density Downflow CRAH Unit"
+    category: crah
+    capex_usd: 130000.0
+    pad_type: hall
+    pad_units: 0.25
+    rated_cooling_kw: 600.0
+    design_flow_kgs: 24.0
+    secondary_flow_kgs: 33.0
+    aux_design_kw: 18.0
+    energy_opex_mult: 0.92
+    water_opex_mult: 1.00
+    description: "High-density 600 kW EC-fan CRAH in the same 0.25 hall pad footprint (33 kg/s air, 24 kg/s CHW)."
+
+  # ----------------------------------------------------------------------------
+  # Electrical Power Train: Diesel Generators, Modular UPS, Utility Transformers
+  # ----------------------------------------------------------------------------
+  - sku: GEN_1650
+    name: "1650 kW Continuous / 1800 kW Peak Diesel Generator Set"
+    category: generator
+    capex_usd: 890000.0
+    pad_type: yard
+    pad_units: 1.0
+    rated_power_kw: 1650.0
+    peak_power_kw: 1800.0
+    energy_opex_mult: 1.00
+    water_opex_mult: 1.00
+    description: "Standard 1650 kW continuous (1800 kW peak) 480 V diesel genset with paralleling switchgear and day tank matching GEN-1..2."
+
+  - sku: GEN_2400
+    name: "2400 kW Continuous / 2600 kW Peak High-Density Diesel Genset"
+    category: generator
+    capex_usd: 1240000.0
+    pad_type: yard
+    pad_units: 1.0
+    rated_power_kw: 2400.0
+    peak_power_kw: 2600.0
+    energy_opex_mult: 0.98
+    water_opex_mult: 1.00
+    description: "High-density 2400 kW continuous (2600 kW peak) 480 V diesel genset on a 1.0 yard pad for tight-footprint high-load expansions."
+
+  - sku: UPS_MOD_1200
+    name: "1200 kW Modular Double-Conversion UPS + 250 kWh Battery"
+    category: ups
+    capex_usd: 610000.0
+    pad_type: elec
+    pad_units: 0.5
+    rated_power_kw: 1200.0
+    battery_kwh: 250.0
+    energy_opex_mult: 1.00
+    water_opex_mult: 1.00
+    description: "Adds +1200 kW firm critical UPS power capacity and +250 kWh lithium-ion battery energy (96% efficiency)."
+
+  - sku: UPS_BATT_250
+    name: "250 kWh Lithium-Ion UPS Battery Expansion Cabinet"
+    category: ups
+    capex_usd: 200000.0
+    pad_type: elec
+    pad_units: 0.25
+    rated_power_kw: 0.0
+    battery_kwh: 250.0
+    energy_opex_mult: 1.00
+    water_opex_mult: 1.00
+    description: "Dedicated +250 kWh battery cabinet extending blackout ride-through autonomy without adding inverter kW."
+
+  - sku: XFMR_2000
+    name: "2000 kW Dual-Feed Utility Substation Transformer Upgrade"
+    category: transformer
+    capex_usd: 720000.0
+    pad_type: yard
+    pad_units: 0.5
+    rated_power_kw: 2000.0
+    energy_opex_mult: 1.00
+    water_opex_mult: 1.00
+    description: "Adds +2000 kW utility feeder & 13.8 kV / 480 V transformer capacity per feed (raises firm site utility limit by +2000 kW)."
